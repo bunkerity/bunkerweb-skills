@@ -1,0 +1,25 @@
+.claude-plugin/plugin.json
+  s_23940a651c0d6c::t_8f1f94eb6a42fe 3
+README.md
+  s_23940a651c0d6c::t_407942d68290cf 51-66
+CHANGELOG.md
+  s_23940a651c0d6c::t_75942200acbc4e 7-8
+.mcp.json
+  s_23940a651c0d6c::t_967b55988984ac 1-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "23dcb774144ec7ad1600cd8fe7cd7afc86db75ed",
+  "prompts": {},
+  "sessions": {
+    "s_23940a651c0d6c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "412a0e1b-8a49-426f-b3e7-10ffc2d05504",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}
