@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "bunkerweb": {
+      "command": "uvx",
+      "args": ["bunkerweb-mcp==0.8.0"],
+      "env": {
+        "BUNKERWEB_BASE_URL": "${BUNKERWEB_BASE_URL:-http://localhost:8888}",
+        "BUNKERWEB_API_TOKEN": "${BUNKERWEB_API_TOKEN:-}",
+        "BUNKERWEB_BASIC_USERNAME": "${BUNKERWEB_BASIC_USERNAME:-}",
+        "BUNKERWEB_BASIC_PASSWORD": "${BUNKERWEB_BASIC_PASSWORD:-}",
+        "MCP_READ_ONLY": "${BUNKERWEB_MCP_READ_ONLY:-true}",
+        "MCP_ENABLE_SKILLS": "false",
+        "SEARCH_MODE": "${SEARCH_MODE:-disabled}"
+      }
+    }
+  }
+}
