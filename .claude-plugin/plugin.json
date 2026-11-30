@@ -1,6 +1,6 @@
 {
   "name": "bunkerweb",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Deploy and operate BunkerWeb: install, troubleshoot, tune ModSecurity and OWASP CRS, and migrate from nginx, Nginx Proxy Manager, SWAG, ingress-nginx, Traefik, Caddy, Apache httpd, HAProxy and standalone ModSecurity.",
   "author": {
     "name": "Bunkerity",

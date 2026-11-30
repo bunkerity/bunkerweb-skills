@@ -48,6 +48,22 @@ One skill only:
 npx skills add bunkerity/bunkerweb-skills --skill bunkerweb-migrate-nginx
 ```
 
+### MCP server (Claude Code plugin only)
+
+The plugin also starts [`bunkerweb-mcp`](https://github.com/bunkerity/bunkerweb-mcp), pinned to version 0.8.0, as an MCP server named `bunkerweb`. It gives the agent tools to read your BunkerWeb instance through its API: services, settings, instances, jobs, bans and plugins. It needs [`uv`](https://docs.astral.sh/uv/) on your `PATH`, because the plugin runs `uvx bunkerweb-mcp==0.8.0`, which downloads the package from PyPI on first start. The server does not serve the skills, since the plugin already ships them.
+
+The server starts read-only: it registers no tool that changes BunkerWeb. Set these variables in the environment that launches Claude Code, before it starts. All are optional.
+
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `BUNKERWEB_BASE_URL` | `http://localhost:8888` | URL of the BunkerWeb API. |
+| `BUNKERWEB_API_TOKEN` | empty | API token. It wins over the Basic pair below. |
+| `BUNKERWEB_BASIC_USERNAME`, `BUNKERWEB_BASIC_PASSWORD` | empty | HTTP Basic credentials, used when no token is set. |
+| `BUNKERWEB_MCP_READ_ONLY` | `true` | Set it to `false` to add the write tools. |
+| `SEARCH_MODE` | `disabled` | The server's documentation search stays off, so it calls no search service. Set `remote` only if you run one. |
+
+Setting `BUNKERWEB_MCP_READ_ONLY=false` lets the agent change your BunkerWeb: create, update and delete services and custom configs, reload or stop instances, ban and unban IPs, install and uninstall plugins, run jobs and create API tokens. The server has no per-client roles, so everything the API credentials allow becomes available to the agent. Leave it at `true` unless you want that, and use a token that has only the permissions you need.
+
 ## Skills
 
 | Skill | The agent loads it when you are |

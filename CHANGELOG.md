@@ -4,6 +4,8 @@ All notable updates to the skill collection live here. Keep the newest entries a
 
 ## Unreleased
 
+- [@TheophileDiot] Start the `bunkerweb-mcp` 0.8.0 MCP server from the Claude Code plugin with `uvx`, read-only by default (`BUNKERWEB_MCP_READ_ONLY=false` turns on the write tools), with the bundled skills and the remote search service left off, and bump the plugin to 0.2.0.
+
 - [@TheophileDiot] Make every `SKILL.md` frontmatter strict YAML so the `skills` CLI no longer skips three skills (reword the `: ` in the `bunkerweb`, ingress-nginx and ModSecurity migration descriptions), and make `scripts/validate.py` reject an unquoted frontmatter value holding `: ` or ` #`.
 
 - [@TheophileDiot] Name the JSON-body target the log shows instead of a wildcard in the Vaultwarden note, ask its answers for a one-line exclusion scope, and move the certificate condition of the Vaultwarden eval into its own case.
