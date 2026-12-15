@@ -1,0 +1,16 @@
+{
+  "id": "forced-exit",
+  "name": "Forced marker",
+  "description": "Exercise periodic job delivery with a one-shot marker.",
+  "version": "1.0.0",
+  "stream": "no",
+  "settings": {},
+  "jobs": [
+    {
+      "name": "forced-marker",
+      "file": "forced-marker.py",
+      "every": "minute",
+      "reload": true
+    }
+  ]
+}

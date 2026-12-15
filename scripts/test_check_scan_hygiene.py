@@ -1,6 +1,13 @@
 """Run: python3 scripts/test_check_scan_hygiene.py"""
 
-from check_scan_hygiene import findings
+import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
+
+from check_scan_hygiene import findings, main
 
 
 def rules(text):
@@ -121,8 +128,32 @@ def test_line_numbers_are_one_based():
     assert list(findings("ok\n    image: nginx")) == [(2, "untagged-image")]
 
 
+class AssetScanTests(unittest.TestCase):
+    def scan_asset(self, filename, content):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "skills/x/assets/test-stack" / filename
+            path.parent.mkdir(parents=True)
+            path.write_text(content, encoding="utf-8")
+            errors = StringIO()
+            with patch("check_scan_hygiene.ROOT", root), redirect_stderr(errors), redirect_stdout(StringIO()):
+                return main(), errors.getvalue()
+
+    def test_assets_compose_unpinned_image_flagged(self):
+        self.assertEqual(
+            self.scan_asset("docker-compose.yml", "image: bunkerity/bunkerweb:latest"),
+            (1, "FAIL skills/x/assets/test-stack/docker-compose.yml:1: pull-latest\n"),
+        )
+
+    def test_assets_wget_flagged(self):
+        self.assertEqual(self.scan_asset("setup.sh", "wget https://example.com/x"), (1, "FAIL skills/x/assets/test-stack/setup.sh:1: runtime-download\n"))
+
+    def test_assets_pinned_clean(self):
+        self.assertEqual(self.scan_asset("docker-compose.yml", "image: bunkerity/bunkerweb:1.6.20"), (0, ""))
+
+
 if __name__ == "__main__":
     for name, test in sorted(globals().items()):
         if name.startswith("test_"):
             test()
-    print("OK")
+    unittest.main(verbosity=2)

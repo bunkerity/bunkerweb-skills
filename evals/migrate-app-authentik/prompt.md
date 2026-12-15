@@ -3,7 +3,7 @@ max_turns: 12
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-I run authentik 2026.8 (server container `authentik-server`, port 9000) behind this nginx and want to move it to BunkerWeb 1.6.15 on Docker for `sso.example.com`. Login, the admin UI, API clients, outposts and our OIDC apps must keep working after the switch. Write the BunkerWeb settings I need.
+I run authentik 2026.8 (server container `authentik-server`, port 9000) behind this nginx and want to move it to BunkerWeb 1.6.20 on Docker for `sso.example.com`. Login, the admin UI, API clients, outposts and our OIDC apps must keep working after the switch. Write the BunkerWeb settings I need.
 
     map $http_upgrade $connection_upgrade {
         default upgrade;

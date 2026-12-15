@@ -1,6 +1,6 @@
 # BunkerWeb all-in-one image
 
-Verified at v1.6.15. Source: `docs/integrations.md` (All-In-One), `docs/quickstart-guide.md`, `src/all-in-one/entrypoint.sh`, `docs/upgrading.md`, and a live run of the compose file below on 2026-10-05.
+Verified at v1.6.20. Source: `docs/integrations.md` (All-In-One), `docs/quickstart-guide.md`, `src/all-in-one/entrypoint.sh` and `docs/upgrading.md`. The live run of the compose file below on 2026-10-05 used the 1.6.15 image and was not repeated on 1.6.20.
 
 One container runs nginx and BunkerWeb, the scheduler, the web UI, an embedded Redis and, when enabled, the API and CrowdSec. State lives in the `/data` volume. It is the quickest way to try BunkerWeb and a fair choice for one host; it has no separate scheduler to scale. For several instances or autoconf use [docker.md](docker.md) or [autoconf.md](autoconf.md).
 
@@ -23,7 +23,7 @@ Replace `app.example.com`, the e-mail and `myapp`. The app joins the same networ
 ```yaml
 services:
   bunkerweb-aio:
-    image: bunkerity/bunkerweb-all-in-one:1.6.15
+    image: bunkerity/bunkerweb-all-in-one:1.6.20
     container_name: bunkerweb-aio
     ports:
       - "${BW_HTTP_PORT:-80}:8080/tcp"
@@ -68,7 +68,7 @@ docker run -d \
   -p 80:8080/tcp \
   -p 443:8443/tcp \
   -p 443:8443/udp \
-  bunkerity/bunkerweb-all-in-one:1.6.15
+  bunkerity/bunkerweb-all-in-one:1.6.20
 ```
 
 ## Per-service settings
@@ -81,7 +81,7 @@ Environment settings are read at container start: edit the compose file and run 
 
 ## Upgrade
 
-Full procedure: [docs/upgrading.md at v1.6.15](https://github.com/bunkerity/bunkerweb/blob/v1.6.15/docs/upgrading.md). Never delete the `/data` volume. Back up, then replace the container:
+Full procedure: [docs/upgrading.md at v1.6.20](https://github.com/bunkerity/bunkerweb/blob/v1.6.20/docs/upgrading.md). Never delete the `/data` volume. Back up, then replace the container:
 
 ```bash
 docker exec -e BACKUP_DIRECTORY=/data/backups bunkerweb-aio mkdir -p /data/backups

@@ -3,7 +3,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-I run linuxserver SWAG (lscr.io/linuxserver/swag) in Docker and want to replace it with BunkerWeb 1.6.15 (Docker, multisite). Convert this and tell me how to cut over.
+I run linuxserver SWAG (lscr.io/linuxserver/swag) in Docker and want to replace it with BunkerWeb 1.6.20 (Docker, multisite). Convert this and tell me how to cut over.
 
 Container environment:
 

@@ -4,6 +4,18 @@ All notable updates to the skill collection live here. Keep the newest entries a
 
 ## Unreleased
 
+- [@TheophileDiot] Add to the CRS tuning skill the three CRS 4.30.0 false positives seen live on BunkerWeb 1.6.20: `932260` on a `whoami` path segment, `920440` on a path ending in `.com`, and `950140` on pages that show code (its PHP counterpart `953120` was not seen live and is excluded with it), with links to the app notes that scope each exclusion.
+
+- [@TheophileDiot] Move the evals from BunkerWeb 1.6.15 to 1.6.20 (Helm chart `1.6.0`, CRS 4.30.0, rule ID `9800200`): re-derive the `932180` word match, the CRS 3 case for the `vnd.api+json` rule, the `skipForeignClasses` default and the unchanged `changeme` scope, split `troubleshooting-banned` into three parts and `crs-exclusion-not-loaded` and `migrate-caddy-caddyfile-part-1` into two each with every condition kept word for word, and state in the migration, SWAG and troubleshooting skills that BunkerWeb has no upstream retry setting, who issues the certificate and that `DENY_HTTP_STATUS=444` drops the connection.
+
+- [@TheophileDiot] Re-run all 21 per-app notes live on BunkerWeb 1.6.20 with CRS 4.30.0 and update them from the results: BunkerWeb's own rule ID `9800200` for an oversized request body, new scoped exclusions for `932260` on the Matrix `whoami` path, for `950140` and `953120` on Forgejo pages that show code, a Forgejo text-field exclusion that now covers the web forms and all four attack tags it needs, for `920440` on Pi-hole paths ending in `.com` and for `942360` on Grafana data-source queries, and a rewritten NetBird note now that the template loads as shipped from 1.6.16.
+
+- [@TheophileDiot] Add the `bunkerweb-plugin-development` skill for writing BunkerWeb 1.6.20 external plugins: `plugin.json`, the Lua phases and which ones run once or per worker, scheduler jobs and when a run publishes its cache, the UI page, `confs/` snippets and templates, with an MIT skeleton plugin, busted specs and a Docker test stack under `assets/`. Route plugin work to it from the `bunkerweb` skill.
+
+- [@TheophileDiot] Move the skill text, image pins and `BUNKERWEB_REF` from BunkerWeb 1.6.15 to 1.6.20 with Helm chart `1.6.0`: renumber the ModSecurity rule IDs BunkerWeb owns (`9800000`, `9800010`, `9800200` to `9800204`, `9802100` to `9802399`, `9803100` to `9803104`), choose the allowlist entry and the JSON parser rule for an extra JSON type separately now that CRS 4.30.0 allows `application/*+json` and the two AWS JSON types, update the Linux support list and the installer's backup and upgrade behaviour, the chart's `skipForeignClasses` default and UI admin bootstrap, the per-service scope of `CLIENT_BODY_TIMEOUT`, `CLIENT_HEADER_TIMEOUT` and `DNSBL_LIST`, and the `1d` and `1m` time defaults. Dated live-run records keep their release.
+
+- [@TheophileDiot] Extend the scan-hygiene check to runnable files under `skills/*/assets/`, add pinned Luacheck and StyLua hooks for Lua examples, and widen the Compose exclusion of `check-yaml` to nested asset folders.
+
 - [@TheophileDiot] Start the `bunkerweb-mcp` 0.8.0 MCP server from the Claude Code plugin with `uvx`, read-only by default (`BUNKERWEB_MCP_READ_ONLY=false` turns on the write tools), with the bundled skills and the remote search service left off, and bump the plugin to 0.2.0.
 
 - [@TheophileDiot] Make every `SKILL.md` frontmatter strict YAML so the `skills` CLI no longer skips three skills (reword the `: ` in the `bunkerweb`, ingress-nginx and ModSecurity migration descriptions), and make `scripts/validate.py` reject an unquoted frontmatter value holding `: ` or ` #`.

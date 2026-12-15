@@ -1,6 +1,6 @@
 # BunkerWeb on Docker with autoconf
 
-Verified at v1.6.15. Source: `docs/integrations.md` (Docker autoconf), `src/autoconf/controllers/DockerController.py`, and a live run of the two compose files below on 2026-10-05.
+Verified at v1.6.20. Source: `docs/integrations.md` (Docker autoconf) and `src/autoconf/controllers/DockerController.py`. The live run of the two compose files below on 2026-10-05 used 1.6.15 images and was not repeated on 1.6.20.
 
 Autoconf is the [Docker integration](docker.md) with one extra container. `bw-autoconf` watches Docker events and turns the labels on your containers into services, so adding or changing a site needs no edit of the BunkerWeb stack and no restart of BunkerWeb. Read [docker.md](docker.md) first for the instance API, `API_WHITELIST_IP` and `API_TOKEN`; they work the same here.
 
@@ -23,7 +23,7 @@ x-bw-env: &bw-env
 
 services:
   bunkerweb:
-    image: bunkerity/bunkerweb:1.6.15
+    image: bunkerity/bunkerweb:1.6.20
     ports:
       - "80:8080/tcp"
       - "443:8443/tcp"
@@ -38,7 +38,7 @@ services:
       - bw-services
 
   bw-scheduler:
-    image: bunkerity/bunkerweb-scheduler:1.6.15
+    image: bunkerity/bunkerweb-scheduler:1.6.20
     environment:
       <<: *bw-env
       BUNKERWEB_INSTANCES: "" # instances are discovered by autoconf
@@ -54,7 +54,7 @@ services:
       - bw-db
 
   bw-autoconf:
-    image: bunkerity/bunkerweb-autoconf:1.6.15
+    image: bunkerity/bunkerweb-autoconf:1.6.20
     depends_on:
       - bunkerweb
       - bw-docker
@@ -165,7 +165,7 @@ Services created from labels are owned by autoconf: the web UI shows them but do
 
 ## Upgrade
 
-Full procedure: [docs/upgrading.md at v1.6.15](https://github.com/bunkerity/bunkerweb/blob/v1.6.15/docs/upgrading.md). Back up with `bwcli` inside the scheduler (the backup directory must already exist), change the tag on `bunkerweb`, `bw-scheduler`, `bw-autoconf` (and `bw-ui` if present) together, then `docker compose -f bunkerweb-stack.yml pull && docker compose -f bunkerweb-stack.yml up -d`. The commands are in [docker.md](docker.md#upgrade); add `-f bunkerweb-stack.yml`.
+Full procedure: [docs/upgrading.md at v1.6.20](https://github.com/bunkerity/bunkerweb/blob/v1.6.20/docs/upgrading.md). Back up with `bwcli` inside the scheduler (the backup directory must already exist), change the tag on `bunkerweb`, `bw-scheduler`, `bw-autoconf` (and `bw-ui` if present) together, then `docker compose -f bunkerweb-stack.yml pull && docker compose -f bunkerweb-stack.yml up -d`. The commands are in [docker.md](docker.md#upgrade); add `-f bunkerweb-stack.yml`.
 
 ## Verify
 

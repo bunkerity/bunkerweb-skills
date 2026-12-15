@@ -71,6 +71,7 @@ Setting `BUNKERWEB_MCP_READ_ONLY=false` lets the agent change your BunkerWeb: cr
 | [`bunkerweb`](skills/bunkerweb/) | Installing, configuring or upgrading BunkerWeb on Docker, autoconf, Kubernetes, Linux or all-in-one; 21 live-tested app notes. |
 | [`bunkerweb-troubleshooting`](skills/bunkerweb-troubleshooting/) | Diagnosing blocks, bans, upstream errors, certificate failures, ignored settings or failed reloads. |
 | [`bunkerweb-modsecurity-crs-tuning`](skills/bunkerweb-modsecurity-crs-tuning/) | Tuning ModSecurity and OWASP CRS, writing scoped exclusions or checking custom-config loading. |
+| [`bunkerweb-plugin-development`](skills/bunkerweb-plugin-development/) | Writing, extending, debugging or testing a BunkerWeb external plugin: `plugin.json`, Lua hooks, scheduler jobs, a UI page, `confs/` snippets, templates and the Docker test stack. |
 | [`bunkerweb-migrate`](skills/bunkerweb-migrate/) | Migrating an unsupported source or a mixed estate, and routing supported sources to their dedicated skills. |
 | [`bunkerweb-migrate-nginx`](skills/bunkerweb-migrate-nginx/) | Converting hand-written nginx server and location blocks to BunkerWeb settings. |
 | [`bunkerweb-migrate-nginx-proxy-manager`](skills/bunkerweb-migrate-nginx-proxy-manager/) | Moving NPM proxy hosts, access lists, custom locations and certificates. |
@@ -84,7 +85,7 @@ Setting `BUNKERWEB_MCP_READ_ONLY=false` lets the agent change your BunkerWeb: cr
 
 ## Target release
 
-The skills target BunkerWeb 1.6.x and were verified at the tag in [`BUNKERWEB_REF`](BUNKERWEB_REF), currently `v1.6.15`. Each skill says so, and tells the agent to re-check a setting before it relies on another release. On 1.5 or on a 1.7 release candidate the skills warn instead of guessing.
+The skills target BunkerWeb 1.6.x. The text of every skill was checked against the tag in [`BUNKERWEB_REF`](BUNKERWEB_REF), currently `v1.6.20`. All 21 per-app notes were re-run live on BunkerWeb 1.6.20 with CRS 4.30.0 on 2026-12-14. The `verified-live.md` files are dated and name the release they ran on, which for some is `1.6.15`. Each skill says so, and tells the agent to re-check a setting before it relies on another release. On 1.5 or on a 1.7 release candidate the skills warn instead of guessing.
 
 ## Related
 

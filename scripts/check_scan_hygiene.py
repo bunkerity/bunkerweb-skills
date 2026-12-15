@@ -13,6 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+ASSET_SUFFIXES = {".yml", ".yaml", ".json", ".lua", ".py", ".conf", ".sh", ".md"}
 IMAGE_LINE_RE = re.compile(r"\bimage:\s*([^\s#]\S*)")
 SPLIT_IMAGE_RE = re.compile(r"^(\s*)image:\s*(?:#.*)?$")
 YAML_KEY_RE = re.compile(r"^(\s*)([\w-]+):\s*(.*)$")
@@ -127,7 +128,10 @@ def findings(text):
 
 def main():
     errors = 0
-    for path in sorted((ROOT / "skills").rglob("*.md")):
+    skills = ROOT / "skills"
+    paths = set(skills.rglob("*.md"))
+    paths.update(path for path in skills.glob("*/assets/**/*") if path.suffix in ASSET_SUFFIXES)
+    for path in sorted(path for path in paths if path.is_file()):
         for number, rule in findings(path.read_text(encoding="utf-8")):
             print(f"FAIL {path.relative_to(ROOT)}:{number}: {rule}", file=sys.stderr)
             errors += 1

@@ -1,6 +1,6 @@
 # Nextcloud behind BunkerWeb
 
-Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/nextcloud. Read at hub commit `4ba433a` (2026-09-19); the hub states no BunkerWeb version, it uses the 1.6 template format and every setting name exists at v1.6.15. Run live against BunkerWeb 1.6.15, see `## Verified live`.
+Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/nextcloud. Read at hub commit `4ba433a` (2026-09-19); the hub states no BunkerWeb version, it uses the 1.6 template format and every setting name exists at v1.6.20. Run live against BunkerWeb 1.6.20, see `## Verified live`.
 
 - **Method allow-list.** WebDAV, CalDAV and CardDAV use verbs beyond GET and POST (`PROPFIND`, `PROPPATCH`, `MKCOL`, `MOVE`, `COPY`, `LOCK`, `UNLOCK`, `REPORT`, `MKCALENDAR` and others). Put them in `ALLOWED_METHODS`, or sync clients get `405`. Add them to the default `GET|POST|HEAD|QUERY` so that `QUERY` is kept.
 - **Upload size.** `MAX_CLIENT_SIZE` also sets ModSecurity's request-body limit, and ModSecurity buffers bodies in memory. The template uses `512m`; a 25 MB `PUT` and a chunked upload of five 5 MB parts both went through at that value. Rely on Nextcloud's chunked uploads for big files.
@@ -15,14 +15,14 @@ SecRule REQUEST_METHOD "@streq UNLOCK" "id:9005200,phase:1,pass,nolog,chain"
    "setvar:'tx.restricted_headers_basic=/content-encoding/ /proxy/ /content-range/ /if/ /x-http-method-override/ /x-http-method/ /x-method-override/ /x-middleware-subrequest/ /expect/'"
 ```
 
-The list is CRS 4.29's default minus `/lock-token/`. After a CRS upgrade, copy the new default from rule `901165` in `rules/REQUEST-901-INITIALIZATION.conf`. Two `ctl:ruleRemoveTargetById=920450;...` forms, one aimed at the `TX:header_name_920450_lock-token` variable and one at `REQUEST_HEADERS_NAMES:Lock-Token`, did not stop the hit, so do not use them.
+The list is CRS 4.30.0's default minus `/lock-token/` (4.29's default is the same). After a CRS upgrade, copy the new default from rule `901165` in `rules/REQUEST-901-INITIALIZATION.conf`. The `ctl:ruleRemoveTargetById=920450;TX:header_name_920450_lock-token` form does not stop the hit (`UNLOCK` still got `403` on CRS 4.30.0). A form aimed at `REQUEST_HEADERS_NAMES:Lock-Token` also failed on CRS 4.29 but worked on CRS 4.30.0 (`UNLOCK` answered `204`), so keep the `setvar` rule above, which worked on both.
 
 - **Nextcloud side.** Name all three in the answer: set `TRUSTED_PROXIES` (the BunkerWeb network), `OVERWRITEPROTOCOL=https` and `NEXTCLOUD_TRUSTED_DOMAINS` (the service domain) on the container; `occ config:system:get` returned both values. Leave `USE_REAL_IP` off unless BunkerWeb itself sits behind another proxy.
 - **Roll out in detect mode first.** Say in the answer: run with `SECURITY_MODE=detect`, read the BunkerWeb log while the sync clients (desktop and mobile) work, and switch to `block` only after that. The tested flows below passed in both modes.
 
 ## Verified live
 
-Nextcloud 34.0.4 (`nextcloud:34.0.4-apache`, the Docker `stable` tag), PostgreSQL 17.11, Redis 8.8.3, BunkerWeb 1.6.15, tested 2026-10-06 with a self-signed certificate (`GENERATE_SELF_SIGNED_SSL=yes`), the template settings and the exclusion above.
+Nextcloud 34.0.4 (`nextcloud:34.0.4-apache`, the Docker `stable` tag), PostgreSQL 17.11, Redis 8.8.3, BunkerWeb 1.6.20 (CRS 4.30.0, `nextcloud-rule-exclusions` plugin 1.8.1), tested 2026-12-14 with a self-signed certificate (`GENERATE_SELF_SIGNED_SSL=yes`), the template settings and the exclusion above.
 
 | Flow                                                                               | Detect | Block |
 | ---------------------------------------------------------------------------------- | ------ | ----- |

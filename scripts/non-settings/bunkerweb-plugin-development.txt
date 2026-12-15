@@ -1,0 +1,22 @@
+USE_MYPLUGIN  # skeleton plugin setting, skills/bunkerweb-plugin-development/assets/skeleton/plugin.json
+MYPLUGIN_UPSTREAM  # skeleton plugin setting, skills/bunkerweb-plugin-development/assets/skeleton/plugin.json
+MYPLUGIN_FAIL_MODE  # skeleton plugin setting, skills/bunkerweb-plugin-development/assets/skeleton/plugin.json
+MYPLUGIN_WORKER_HEADER  # skeleton plugin test-only setting, skills/bunkerweb-plugin-development/assets/skeleton/plugin.json
+MYPLUGIN_API_KEY_FILE  # example of a plugin-declared Docker secret setting, references/jobs.md
+SKEL_API_TOKEN  # test-stack compose variable, skills/bunkerweb-plugin-development/assets/test-stack/docker-compose.yml
+SKEL_DB_PASSWORD  # test-stack compose variable, assets/test-stack/docker-compose.yml
+SKEL_ADMIN_PASSWORD  # test-stack compose variable, assets/test-stack/docker-compose.yml
+SKEL_HTTP_PORT  # test-stack compose variable, assets/test-stack/docker-compose.yml
+SKEL_STREAM_PORT  # test-stack compose variable, assets/test-stack/docker-compose.yml
+SKEL_UI_PORT  # test-stack compose variable, assets/test-stack/docker-compose.yml
+SKEL_API_PORT  # test-stack compose variable, assets/test-stack/docker-compose.yml
+SKEL_SUBNET  # test-stack compose variable, assets/test-stack/docker-compose.yml
+SKEL_FAIL_MODE  # test-stack compose variable, assets/test-stack/docker-compose.yml
+SKEL_TEMPLATE  # test-stack compose variable, assets/test-stack/docker-compose.yml
+SKEL_WORKERS  # burst script variable, equals WORKER_PROCESSES in the test-stack compose file, references/testing.md
+SKEL_WORKER_HEADER  # burst script variable, the worker header name the plugin sets, references/testing.md
+HTTP_OK  # OpenResty ngx constant, assets/spec/ngx_stub.lua
+HTTP_FORBIDDEN  # OpenResty ngx constant, assets/spec/ngx_stub.lua
+HTTP_BAD_GATEWAY  # OpenResty ngx constant, assets/spec/ngx_stub.lua
+HTTP_INTERNAL_SERVER_ERROR  # OpenResty ngx constant, references/lua.md
+SKILL_DIR  # shell variable for the directory that holds the skill, SKILL.md step 1

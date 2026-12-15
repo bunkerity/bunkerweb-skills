@@ -3,7 +3,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-I run Home Assistant 2026.9 in Docker behind a plain nginx container and want to move the front end to BunkerWeb 1.6.15 on the same Docker host. This is the nginx server block I use today:
+I run Home Assistant 2026.9 in Docker behind a plain nginx container and want to move the front end to BunkerWeb 1.6.20 on the same Docker host. This is the nginx server block I use today:
 
 ```nginx
 server {

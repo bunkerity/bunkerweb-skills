@@ -1,6 +1,6 @@
 # BunkerWeb on Docker
 
-Verified at v1.6.15. Source: `docs/integrations.md` (Docker), `docs/quickstart-guide.md`, `misc/integrations/docker.yml`, plus a live run of the compose file below on 2026-10-05.
+Verified at v1.6.20. Source: `docs/integrations.md` (Docker), `docs/quickstart-guide.md` and `misc/integrations/docker.yml`. The live run of the compose file below on 2026-10-05 used 1.6.15 images and was not repeated on 1.6.20.
 
 The stack is two BunkerWeb containers plus your app:
 
@@ -8,7 +8,7 @@ The stack is two BunkerWeb containers plus your app:
 - `bw-scheduler` is the control plane. It holds every setting, generates the configuration, pushes it to `bunkerweb` and reloads it.
 - Your app joins the `bw-services` network and is never published on a host port.
 
-Add `bunkerity/bunkerweb-ui:1.6.15` and a real database when you want the web UI. If you want to configure through container labels instead of environment variables, use [autoconf.md](autoconf.md).
+Add `bunkerity/bunkerweb-ui:1.6.20` and a real database when you want the web UI. If you want to configure through container labels instead of environment variables, use [autoconf.md](autoconf.md).
 
 ## Prerequisites
 
@@ -29,7 +29,7 @@ x-bw-env: &bw-env
 
 services:
   bunkerweb:
-    image: bunkerity/bunkerweb:1.6.15
+    image: bunkerity/bunkerweb:1.6.20
     ports:
       - "${BW_HTTP_PORT:-80}:8080/tcp"
       - "${BW_HTTPS_PORT:-443}:8443/tcp"
@@ -42,7 +42,7 @@ services:
       - bw-services
 
   bw-scheduler:
-    image: bunkerity/bunkerweb-scheduler:1.6.15
+    image: bunkerity/bunkerweb-scheduler:1.6.20
     depends_on:
       - bunkerweb
     environment:
@@ -129,7 +129,7 @@ Observed: about 20 seconds from `up -d` to that line. A change to `API_WHITELIST
 
 ## Upgrade
 
-Full procedure: [docs/upgrading.md at v1.6.15](https://github.com/bunkerity/bunkerweb/blob/v1.6.15/docs/upgrading.md). There is no downgrade migration, so take a backup first. The backup directory must already exist inside the container:
+Full procedure: [docs/upgrading.md at v1.6.20](https://github.com/bunkerity/bunkerweb/blob/v1.6.20/docs/upgrading.md). There is no downgrade migration, so take a backup first. The backup directory must already exist inside the container:
 
 ```bash
 docker compose exec -T bw-scheduler mkdir -p /tmp/bw-backup

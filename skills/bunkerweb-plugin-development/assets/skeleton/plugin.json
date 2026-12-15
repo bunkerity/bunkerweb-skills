@@ -1,0 +1,54 @@
+{
+  "id": "myplugin",
+  "name": "Body classifier",
+  "description": "Check request body digests with an HTTP classifier.",
+  "version": "1.0.0",
+  "stream": "partial",
+  "settings": {
+    "USE_MYPLUGIN": {
+      "context": "multisite",
+      "default": "no",
+      "help": "Ask the classifier for a verdict on each in-memory request body.",
+      "id": "use-myplugin",
+      "label": "Enable body checks",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    },
+    "MYPLUGIN_UPSTREAM": {
+      "context": "multisite",
+      "default": "http://127.0.0.1:9000/classify",
+      "help": "Endpoint that accepts HEAD with an X-Body-SHA256 header.",
+      "id": "myplugin-upstream",
+      "label": "Classifier URL",
+      "regex": "^https?://[^\\s]+$",
+      "type": "text"
+    },
+    "MYPLUGIN_FAIL_MODE": {
+      "context": "multisite",
+      "default": "closed",
+      "help": "Pass the request or return HTTP 500 when classification fails.",
+      "id": "myplugin-fail-mode",
+      "label": "Failure mode",
+      "regex": "^(open|closed)$",
+      "type": "select",
+      "select": ["open", "closed"]
+    },
+    "MYPLUGIN_WORKER_HEADER": {
+      "context": "multisite",
+      "default": "no",
+      "help": "Expose the worker PID in a response header while testing.",
+      "id": "myplugin-worker-header",
+      "label": "Show worker PID",
+      "regex": "^(yes|no)$",
+      "type": "check"
+    }
+  },
+  "jobs": [
+    {
+      "name": "myplugin-refresh",
+      "file": "myplugin-refresh.py",
+      "every": "minute",
+      "reload": true
+    }
+  ]
+}

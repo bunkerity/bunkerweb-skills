@@ -3,7 +3,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-I run Envoy 1.31 as the front proxy for api.example.com and want to replace it with BunkerWeb 1.6.15 (Docker, multisite). Here is the config:
+I run Envoy 1.31 as the front proxy for api.example.com and want to replace it with BunkerWeb 1.6.20 (Docker, multisite). Here is the config:
 
     static_resources:
       listeners:

@@ -5,7 +5,7 @@ description: Use when moving Kubernetes Ingress objects served by ingress-nginx 
 
 # Migrate ingress-nginx to BunkerWeb
 
-Written for BunkerWeb 1.6.x with Helm chart `1.1.0`, verified at v1.6.15. Re-check setting names on another release.
+Written for BunkerWeb 1.6.x with Helm chart `1.6.0`, verified at v1.6.20. Re-check setting names on another release.
 
 The Kubernetes project retired ingress-nginx in March 2026: no more releases or security fixes ([announcement](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)). This skill covers that controller, the community `kubernetes/ingress-nginx`, recognised by the `nginx.ingress.kubernetes.io/` annotation prefix. Annotations that start with `nginx.org/` belong to a different controller and are not mapped here.
 

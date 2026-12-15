@@ -3,7 +3,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-My WordPress runs in Docker behind nginx. I want to move it behind BunkerWeb 1.6.15 and keep the same behaviour. The site is blog.example.org. Here is the nginx server block:
+My WordPress runs in Docker behind nginx. I want to move it behind BunkerWeb 1.6.20 and keep the same behaviour. The site is blog.example.org. Here is the nginx server block:
 
     server {
         listen 443 ssl http2;

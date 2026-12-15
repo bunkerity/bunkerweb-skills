@@ -3,7 +3,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-ingress-nginx is retired and I want to move shop.example.com to BunkerWeb 1.6.15 (Helm chart 1.1.0) in the same cluster, next to ingress-nginx first, then cut over. These are my three Ingresses in the namespace `prod`, all `ingressClassName: nginx`, host `shop.example.com`, TLS secret `shop-tls`:
+ingress-nginx is retired and I want to move shop.example.com to BunkerWeb 1.6.20 (Helm chart 1.6.0) in the same cluster, next to ingress-nginx first, then cut over. These are my three Ingresses in the namespace `prod`, all `ingressClassName: nginx`, host `shop.example.com`, TLS secret `shop-tls`:
 
     metadata:
       name: shop

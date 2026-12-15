@@ -1,0 +1,125 @@
+# API_WHITELIST_IP controls instance access. API_WHITELIST_IPS controls the separate API service.
+x-instance: &instance
+  API_WHITELIST_IP: "127.0.0.0/8 ${SKEL_SUBNET:-192.0.2.0/27}"
+  API_TOKEN: "${SKEL_API_TOKEN:-}"
+
+x-db-uri: &db-uri "postgresql+psycopg://bunkerweb:${SKEL_DB_PASSWORD:-}@db:5432/bunkerweb"
+
+services:
+  bunkerweb:
+    image: bunkerity/bunkerweb:1.6.20
+    depends_on: [origin]
+    environment: *instance
+    ports:
+      - "127.0.0.1:${SKEL_HTTP_PORT:-38080}:8080"
+      - "127.0.0.1:${SKEL_STREAM_PORT:-39000}:9000"
+    networks: [control, apps]
+
+  scheduler:
+    image: bunkerity/bunkerweb-scheduler:1.6.20
+    depends_on:
+      bunkerweb: { condition: service_started }
+      db: { condition: service_healthy }
+    environment:
+      <<: *instance
+      DATABASE_URI: *db-uri
+      BUNKERWEB_INSTANCES: bunkerweb
+      MULTISITE: "yes"
+      SERVER_NAME: "app1.example.com app2.example.com tcp.example.com"
+      WORKER_PROCESSES: "2"
+      DNS_RESOLVERS: "127.0.0.11"
+      # Isolate classifier verdicts from reputation checks, WAF rules, burst limits and bans.
+      USE_BUNKERNET: "no"
+      USE_DNSBL: "no"
+      USE_BLACKLIST: "no"
+      USE_LIMIT_REQ: "no"
+      USE_LIMIT_CONN: "no"
+      USE_BAD_BEHAVIOR: "no"
+      USE_MODSECURITY: "no"
+      SEND_ANONYMOUS_REPORT: "no"
+      USE_METRICS: "yes"
+      USE_REVERSE_PROXY: "yes"
+      REVERSE_PROXY_HOST: "http://origin:8080"
+      app1.example.com_USE_MYPLUGIN: "yes"
+      app1.example.com_MYPLUGIN_UPSTREAM: "http://mock:8080/classify"
+      app1.example.com_MYPLUGIN_FAIL_MODE: "${SKEL_FAIL_MODE:-closed}"
+      app1.example.com_MYPLUGIN_WORKER_HEADER: "yes"
+      app2.example.com_USE_MYPLUGIN: "no"
+      app2.example.com_USE_TEMPLATE: "${SKEL_TEMPLATE:-}"
+      tcp.example.com_SERVER_TYPE: stream
+      tcp.example.com_LISTEN_STREAM_PORT: "9000"
+      tcp.example.com_REVERSE_PROXY_HOST: "origin:8080"
+    volumes:
+      - scheduler-data:/data
+      - ../skeleton:/data/plugins/myplugin:ro
+      - ./fixtures/forced-exit:/data/plugins/forced-exit:ro
+    networks: [control]
+
+  ui:
+    image: bunkerity/bunkerweb-ui:1.6.20
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URI: *db-uri
+      ADMIN_USERNAME: admin
+      ADMIN_PASSWORD: "${SKEL_ADMIN_PASSWORD:-}"
+    ports:
+      - "127.0.0.1:${SKEL_UI_PORT:-37000}:7000"
+    networks: [control]
+
+  api:
+    image: bunkerity/bunkerweb-api:1.6.20
+    depends_on:
+      db: { condition: service_healthy }
+    environment:
+      DATABASE_URI: *db-uri
+      API_TOKEN: "${SKEL_API_TOKEN:-}"
+      API_WHITELIST_IPS: "127.0.0.0/8 ${SKEL_SUBNET:-192.0.2.0/27}"
+    ports:
+      - "127.0.0.1:${SKEL_API_PORT:-38888}:8888"
+    networks: [control]
+
+  db:
+    image: postgres:16.6-alpine3.20
+    environment:
+      POSTGRES_USER: bunkerweb
+      POSTGRES_PASSWORD: "${SKEL_DB_PASSWORD:-}"
+      POSTGRES_DB: bunkerweb
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "bunkerweb"]
+      interval: 3s
+      timeout: 2s
+      retries: 30
+    networks: [control]
+
+  mock:
+    image: nginx:1.28.0-alpine
+    volumes:
+      - ./mock-upstream.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [apps]
+
+  origin:
+    image: nginx:1.28.0-alpine
+    volumes:
+      - ./mock-upstream.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [apps]
+
+  # Serves ./feed over HTTP on the control network, the only network the scheduler is on.
+  feed:
+    image: nginx:1.28.0-alpine
+    volumes:
+      - ./feed:/usr/share/nginx/html:ro
+    networks: [control]
+
+volumes:
+  scheduler-data:
+  db-data:
+
+networks:
+  control:
+    ipam:
+      config:
+        - subnet: "${SKEL_SUBNET:-192.0.2.0/27}"
+  apps:

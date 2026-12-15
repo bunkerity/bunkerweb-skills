@@ -1,7 +1,7 @@
 {
   "name": "bunkerweb",
   "version": "0.2.0",
-  "description": "Deploy and operate BunkerWeb: install, troubleshoot, tune ModSecurity and OWASP CRS, and migrate from nginx, Nginx Proxy Manager, SWAG, ingress-nginx, Traefik, Caddy, Apache httpd, HAProxy and standalone ModSecurity.",
+  "description": "Deploy and operate BunkerWeb: install, troubleshoot, tune ModSecurity and OWASP CRS, write and test external plugins, and migrate from nginx, Nginx Proxy Manager, SWAG, ingress-nginx, Traefik, Caddy, Apache httpd, HAProxy and standalone ModSecurity.",
   "author": {
     "name": "Bunkerity",
     "url": "https://github.com/bunkerity"
@@ -23,6 +23,7 @@
     "traefik",
     "caddy",
     "apache",
-    "haproxy"
+    "haproxy",
+    "plugin-development"
   ]
 }
