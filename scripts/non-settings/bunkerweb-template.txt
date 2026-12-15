@@ -1,0 +1,2 @@
+TEMPLATE_GUIDE  # file name of the hub guide, TEMPLATE_GUIDE.md in bunkerity/bunkerweb-templates
+CLIENT_CACHE  # prefix of the CLIENT_CACHE_* settings, named as a family (src/common/core/clientcache/plugin.json)
