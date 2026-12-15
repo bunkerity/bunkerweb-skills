@@ -4,6 +4,8 @@ All notable updates to the skill collection live here. Keep the newest entries a
 
 ## Unreleased
 
+- [@TheophileDiot] Add to the CRS tuning skill the three CRS 4.30.0 false positives seen live on BunkerWeb 1.6.20: `932260` on a `whoami` path segment, `920440` on a path ending in `.com`, and `950140` on pages that show code (its PHP counterpart `953120` was not seen live and is excluded with it), with links to the app notes that scope each exclusion.
+
 - [@TheophileDiot] Move the evals from BunkerWeb 1.6.15 to 1.6.20 (Helm chart `1.6.0`, CRS 4.30.0, rule ID `9800200`): re-derive the `932180` word match, the CRS 3 case for the `vnd.api+json` rule, the `skipForeignClasses` default and the unchanged `changeme` scope, split `troubleshooting-banned` into three parts and `crs-exclusion-not-loaded` and `migrate-caddy-caddyfile-part-1` into two each with every condition kept word for word, and state in the migration, SWAG and troubleshooting skills that BunkerWeb has no upstream retry setting, who issues the certificate and that `DENY_HTTP_STATUS=444` drops the connection.
 
 - [@TheophileDiot] Re-run all 21 per-app notes live on BunkerWeb 1.6.20 with CRS 4.30.0 and update them from the results: BunkerWeb's own rule ID `9800200` for an oversized request body, new scoped exclusions for `932260` on the Matrix `whoami` path, for `950140` and `953120` on Forgejo pages that show code, a Forgejo text-field exclusion that now covers the web forms and all four attack tags it needs, for `920440` on Pi-hole paths ending in `.com` and for `942360` on Grafana data-source queries, and a rewritten NetBird note now that the template loads as shipped from 1.6.16.

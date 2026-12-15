@@ -184,6 +184,12 @@ Rules that look like false positives and are not:
 
 Fix the client for these. An exclusion hides a broken request instead.
 
+Three CRS 4.30.0 rules do fire on legitimate traffic. Each was seen live on 1.6.20, and each needs an exclusion scoped by path and method as above. The app notes hold the working rules:
+
+- **`932260` on a `whoami` path segment.** The word in `REQUEST_FILENAME` scores as a Unix command, so `GET /_matrix/client/v3/account/whoami` gets `403`. Remove only the `REQUEST_FILENAME` target, for that path and method, from `modsec`. See [synapse](https://github.com/bunkerity/bunkerweb-skills/blob/main/skills/bunkerweb/references/apps/synapse.md) and [tuwunel](https://github.com/bunkerity/bunkerweb-skills/blob/main/skills/bunkerweb/references/apps/tuwunel.md).
+- **`920440` on a path ending in `.com`.** CRS reads `.com` as a restricted file extension (`TX:EXTENSION`), so a user id, room alias or domain in the path, such as `/api/domains/allow/exact/example.com`, gets `403`. It is a phase 1 rule, so the `ctl:` goes in `modsec-crs`. See [pi-hole](https://github.com/bunkerity/bunkerweb-skills/blob/main/skills/bunkerweb/references/apps/pi-hole.md) and the synapse note.
+- **`950140` and `953120` on pages that show code.** These are response-body rules (phase 4): `950140` matches a shebang line (`#!/`) and `953120` is its PHP counterpart (`<?php`). Seen live: `950140` on a Forgejo issue page and raw file that showed a shell script, with `959100` cutting the reply; `953120` was not seen in that test, and the exclusion lists it for PHP pages anyway. The client gets a closed connection or a truncated `200`, not a `403`. The log shows the response body as the matched variable. Exclude the contributing rule for those page routes only, never `959100`. See [forgejo](https://github.com/bunkerity/bunkerweb-skills/blob/main/skills/bunkerweb/references/apps/forgejo.md), and [grafana](https://github.com/bunkerity/bunkerweb-skills/blob/main/skills/bunkerweb/references/apps/grafana.md) for the truncated page.
+
 ## Deliver the whole answer in one message
 
 Read every file you need first, then write the complete answer once, as your last message: the exclusion, the proof commands and anything the user must check. The user, and anyone reviewing the work, read the last message only.
