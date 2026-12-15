@@ -4,6 +4,8 @@ All notable updates to the skill collection live here. Keep the newest entries a
 
 ## Unreleased
 
+- [@TheophileDiot] Re-run all 21 per-app notes live on BunkerWeb 1.6.20 with CRS 4.30.0 and update them from the results: BunkerWeb's own rule ID `9800200` for an oversized request body, new scoped exclusions for `932260` on the Matrix `whoami` path, for `950140` and `953120` on Forgejo pages that show code, a Forgejo text-field exclusion that now covers the web forms and all four attack tags it needs, for `920440` on Pi-hole paths ending in `.com` and for `942360` on Grafana data-source queries, and a rewritten NetBird note now that the template loads as shipped from 1.6.16.
+
 - [@TheophileDiot] Move the skill text, image pins and `BUNKERWEB_REF` from BunkerWeb 1.6.15 to 1.6.20 with Helm chart `1.6.0`: renumber the ModSecurity rule IDs BunkerWeb owns (`9800000`, `9800010`, `9800200` to `9800204`, `9802100` to `9802399`, `9803100` to `9803104`), choose the allowlist entry and the JSON parser rule for an extra JSON type separately now that CRS 4.30.0 allows `application/*+json` and the two AWS JSON types, update the Linux support list and the installer's backup and upgrade behaviour, the chart's `skipForeignClasses` default and UI admin bootstrap, the per-service scope of `CLIENT_BODY_TIMEOUT`, `CLIENT_HEADER_TIMEOUT` and `DNSBL_LIST`, and the `1d` and `1m` time defaults. Dated live-run records keep their release.
 
 - [@TheophileDiot] Extend the scan-hygiene check to runnable files under `skills/*/assets/`, add pinned Luacheck and StyLua hooks for Lua examples, and widen the Compose exclusion of `check-yaml` to nested asset folders.

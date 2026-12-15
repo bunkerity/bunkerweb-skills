@@ -1,6 +1,6 @@
 # Paperless-ngx behind BunkerWeb
 
-No template exists in the template hub for this app. Everything below was found by running it live against BunkerWeb 1.6.15, see `## Verified live`.
+No template exists in the template hub for this app. Everything below was found by running it live against BunkerWeb 1.6.20, see `## Verified live`.
 
 - **Upstream and URL.** `REVERSE_PROXY_HOST` points at the container's port `8000`. The test set `PAPERLESS_URL` to the public address with scheme and port; it was not run without it.
 - **WebSocket.** The upload progress bar listens on `/ws/status/` (Django Channels). `REVERSE_PROXY_WS` defaults to `no`, and with it the handshake got a plain `200` page instead of `101`. Set it to `yes`; documents still imported without it, but the status stream never starts.
@@ -21,21 +21,21 @@ SecRule REQUEST_FILENAME "@rx ^/api/(?:tags|correspondents|document_types|storag
 SecRule REQUEST_METHOD "@rx ^(?:POST|PUT|PATCH)$" "t:none,nolog"
 ```
 
-The target is the literal name `json.match`: a regex target (`ARGS:/re/`) loads without error and does nothing at 1.6.15. The exclusion removes only rule `932280` and only for that field on those four routes. The same field on `mail_rules`, and the field `json.name` on the tag route, still got `403`; a SQL injection or a shell command in `json.match` got `403` (`942100`, `942190`, `942270`; `930120`, `932160`); a `GET` with the regex in the query string got `403`.
+The target is the literal name `json.match`: a regex target (`ARGS:/re/`) loads without error and does nothing (probed on 1.6.20). The exclusion removes only rule `932280` and only for that field on those four routes. The same field on `mail_rules`, and the field `json.name` on the tag route, still got `403`; a SQL injection or a shell command in `json.match` got `403` (`942100`, `942190`, `942270`; `930120`, `932160`); a `GET` with the regex in the query string got `403`.
 
 ## Verified live
 
-Paperless-ngx 3.3.0 (`paperlessngx/paperless-ngx:3.3.0`, PostgreSQL 17, Redis 8), BunkerWeb 1.6.15, tested 2026-10-06 with a self-signed certificate (`GENERATE_SELF_SIGNED_SSL=yes`) and the settings and exclusion above.
+Paperless-ngx 3.3.0 (`paperlessngx/paperless-ngx:3.3.0`, PostgreSQL 17, Redis 8), BunkerWeb 1.6.20 (CRS 4.30.0), tested 2026-12-14 with a self-signed certificate (`GENERATE_SELF_SIGNED_SSL=yes`) and the settings and exclusion above.
 
-| Flow                                                                        | Block, defaults | Block, settings only                  | Block, final    |
-| --------------------------------------------------------------------------- | --------------- | ------------------------------------- | --------------- |
-| Login page, static files, web login, dashboard                              | login `429`     | pass                                  | pass            |
-| API token, CRUD of tags, correspondents, types, custom fields, saved views  | pass            | pass                                  | pass            |
-| Regex in a tag `match`, Jinja storage path, workflow template, mail account | not run         | tag with a regex `403`, the rest pass | pass            |
-| 22 MB PDF upload, consume, download (sha256 equal), preview, thumbnail      | `413`           | pass                                  | pass            |
-| `PATCH`, bulk edit, `DELETE`                                                | `405`           | pass                                  | pass            |
-| `/ws/status/` during a consume                                              | no upgrade      | pass (8 frames)                       | pass (8 frames) |
-| Unauthenticated API call `401`                                              | not run         | pass                                  | pass            |
+| Flow                                                                        | Block, defaults                           | Block, settings only                  | Block, final    |
+| --------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------- | --------------- |
+| Login page, static files, web login, dashboard                              | login `429`                               | pass                                  | pass            |
+| API token, CRUD of tags, correspondents, types, custom fields, saved views  | pass                                      | pass                                  | pass            |
+| Regex in a tag `match`, Jinja storage path, workflow template, mail account | tag with a regex `403`, a list read `429` | tag with a regex `403`, the rest pass | pass            |
+| 22 MB PDF upload, consume, download (sha256 equal), preview, thumbnail      | `413`                                     | pass                                  | pass            |
+| `PATCH`, bulk edit, `DELETE`                                                | `405`                                     | pass                                  | pass            |
+| `/ws/status/` during a consume                                              | no upgrade                                | pass (6 frames)                       | pass (6 frames) |
+| Unauthenticated API call `401`                                              | `429` (rate limit)                        | pass                                  | pass            |
 
 In detect mode with default settings the 22 MB upload got `413`, the `/ws/status/` request got `200` instead of `101`, and `DELETE` scored `949110` (method); no CRS rule scored a benign request except `932280`.
 

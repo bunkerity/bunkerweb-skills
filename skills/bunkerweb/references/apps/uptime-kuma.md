@@ -1,6 +1,6 @@
 # Uptime Kuma behind BunkerWeb
 
-No template-hub entry exists for Uptime Kuma. Every setting below was tested live on BunkerWeb 1.6.15; see [Verified live](#verified-live).
+No template-hub entry exists for Uptime Kuma. Every setting below was tested live on BunkerWeb 1.6.20; see [Verified live](#verified-live).
 
 - **Upstream.** Proxy to `http://<kuma>:3001`. The whole UI runs over Socket.IO, so a missing WebSocket rule breaks the app, not one feature.
 - **WebSockets.** `REVERSE_PROXY_WS` defaults to `no`, and the upgrade on `/socket.io/` then got `400`. Scope it with a second rule: `REVERSE_PROXY_URL_1=/socket.io/`, the same `REVERSE_PROXY_HOST_1`, `REVERSE_PROXY_WS_1=yes`.
@@ -13,7 +13,7 @@ No template-hub entry exists for Uptime Kuma. Every setting below was tested liv
 
 ## Verified live
 
-Uptime Kuma 2.5.5 (`louislam/uptime-kuma`, SQLite), BunkerWeb 1.6.15, 2026-10-06. Self-signed certificate (`GENERATE_SELF_SIGNED_SSL=yes`), `SERVER_NAME=uptime-kuma.example.com`.
+Uptime Kuma 2.5.5 (`louislam/uptime-kuma`, SQLite), BunkerWeb 1.6.20 (CRS 4.30.0), 2026-12-14. Self-signed certificate (`GENERATE_SELF_SIGNED_SSL=yes`), `SERVER_NAME=uptime-kuma.example.com`.
 
 | Flow                                                                       | Detect              | Block                                          |
 | -------------------------------------------------------------------------- | ------------------- | ---------------------------------------------- |

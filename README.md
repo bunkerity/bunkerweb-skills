@@ -84,7 +84,7 @@ Setting `BUNKERWEB_MCP_READ_ONLY=false` lets the agent change your BunkerWeb: cr
 
 ## Target release
 
-The skills target BunkerWeb 1.6.x. The text of every skill was checked against the tag in [`BUNKERWEB_REF`](BUNKERWEB_REF), currently `v1.6.20`. The live-run records in the per-app notes and the `verified-live.md` files are dated and name the release they ran on, which for some is `1.6.15`. Each skill says so, and tells the agent to re-check a setting before it relies on another release. On 1.5 or on a 1.7 release candidate the skills warn instead of guessing.
+The skills target BunkerWeb 1.6.x. The text of every skill was checked against the tag in [`BUNKERWEB_REF`](BUNKERWEB_REF), currently `v1.6.20`. All 21 per-app notes were re-run live on BunkerWeb 1.6.20 with CRS 4.30.0 on 2026-12-14. The `verified-live.md` files are dated and name the release they ran on, which for some is `1.6.15`. Each skill says so, and tells the agent to re-check a setting before it relies on another release. On 1.5 or on a 1.7 release candidate the skills warn instead of guessing.
 
 ## Related
 

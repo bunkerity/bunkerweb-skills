@@ -1,6 +1,6 @@
 # Tomcat behind BunkerWeb
 
-Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/tomcat (read at hub commit 4ba433a, 2026-09-19). It sets the reverse proxy, `MAX_CLIENT_SIZE=100m` and `ALLOWED_METHODS=GET|POST|HEAD|PUT|DELETE|OPTIONS`, which drops the default `QUERY` (no flow used it). Run live against 1.6.15 it needed one setting and, for the manager API only, one exclusion.
+Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/tomcat (read at hub commit 4ba433a, 2026-09-19). It sets the reverse proxy, `MAX_CLIENT_SIZE=100m` and `ALLOWED_METHODS=GET|POST|HEAD|PUT|DELETE|OPTIONS`, which drops the default `QUERY` (no flow used it). Run live against 1.6.20 it needed one setting and, for the manager API only, one exclusion.
 
 ## What Tomcat needs
 
@@ -21,7 +21,7 @@ Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/t
 
 ## Verified live
 
-Tomcat 11.0.26 (`tomcat:11.0.26-jre25`), BunkerWeb 1.6.15 (Docker), CRS 4.29.0, 2026-10-06.
+Tomcat 11.0.26 (`tomcat:11.0.26-jre25`), BunkerWeb 1.6.20 (Docker), CRS 4.30.0, 2026-12-14.
 
 | Flow                                                                                               | Detect              | Block, template | Block, tuned |
 | -------------------------------------------------------------------------------------------------- | ------------------- | --------------- | ------------ |

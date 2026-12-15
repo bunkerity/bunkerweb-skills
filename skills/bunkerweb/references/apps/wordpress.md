@@ -1,19 +1,19 @@
 # WordPress behind BunkerWeb
 
-Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/wordpress (read at hub commit 4ba433a, 2026-09-19). Its settings were applied unchanged to a live 1.6.15 stack and then tuned. Three changes were forced.
+Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/wordpress (read at hub commit 4ba433a, 2026-09-19). Its settings were applied unchanged to a live 1.6.20 stack and then tuned. Three changes were forced.
 
 ## What WordPress needs
 
 - **Methods.** The template allows `GET|POST|HEAD|OPTIONS`. In block mode `PUT` and `DELETE` get `405`. Set `ALLOWED_METHODS` to `GET|POST|HEAD|OPTIONS|PUT|DELETE` for REST clients that use them. That value drops the default `QUERY`; no flow here used it, and `|QUERY` at the end keeps it. The block editor needs nothing: it sends `POST` with `X-HTTP-Method-Override`, and CRS did not flag it.
-- **Rate limit.** `LIMIT_REQ_RATE=5r/s` on `/` is below what one browser needs for one wp-admin page. 80 asset requests over 8 connections drew 60 `429` answers (detect mode only logs them). In block mode the `429`s count as bad behavior and the client IP was **banned for 24 hours** after that one burst. Raise the rate (`50r/s` passed) and throttle the login on its own: `LIMIT_REQ_URL_1=/wp-login.php`, `LIMIT_REQ_RATE_1=2r/s`.
+- **Rate limit.** The template's `LIMIT_REQ_RATE=5r/s` on `/` counts each URL on its own. 80 requests for 8 core assets over 8 connections (10 each) drew 40 `429` answers in block mode; detect mode only logged them (40 limit lines). In block mode the `429`s count as bad behavior and the client IP was **banned for 24 hours** after that one burst. Raise the rate (`50r/s` passed the same burst with all `200`) and throttle the login on its own: `LIMIT_REQ_URL_1=/wp-login.php`, `LIMIT_REQ_RATE_1=2r/s`. The rate is a ceiling per URL: 80 requests for one URL at once still drew `429`s beyond the first 50 at `50r/s`.
 - **CRS plugin.** Keep `MODSECURITY_CRS_PLUGINS=wordpress-rule-exclusions`. The scheduler downloads it from the plugin registry, so it needs outbound HTTPS.
-- **Uploads.** `MAX_CLIENT_SIZE=50m` passed 21 MB by multipart and by raw `application/octet-stream`. The PHP limits (`upload_max_filesize`, `post_max_size`) are WordPress's own and default to 2M.
+- **Uploads.** `MAX_CLIENT_SIZE=50m` passed 21 MB by multipart and by raw `application/octet-stream`. The PHP limits (`upload_max_filesize`, `post_max_size`) are PHP's own and default to 2M and 8M in this image.
 - **Permalinks.** Without pretty permalinks `/wp-json/` is an Apache `404`, not a BunkerWeb one. This image needed two saves before `.htaccess` held the rewrite rules.
 - **Port.** WordPress sees `Host` without the port. Test on 443, or redirects lose the port.
 
 ## Exclusions added
 
-The classic uploader hits CRS rule 932180 for any file name containing `class` (`classic.zip`, `classroom.pdf`): `class` is in CRS's restricted-upload word list. Custom config type `modsec`, name `wordpress-upload-filename`:
+On CRS 4.30.0 the classic uploader hits rule 932180 for a file name that has `class` as a word of its own (`class.zip`); `classic.zip` and `classroom.pdf` upload without a hit. CRS 4.29 flagged any name that contained `class`. Custom config type `modsec`, name `wordpress-upload-filename`:
 
 ```text
 SecRule REQUEST_FILENAME "@rx ^/wp-admin/async-upload\.php$" "id:10000010,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveTargetById=932180;FILES:async-upload"
@@ -26,7 +26,7 @@ A raw REST upload that sends the file's own type (`Content-Type: image/png`) hit
 
 ## Verified live
 
-WordPress 7.1.2, MariaDB 11.8.9, BunkerWeb 1.6.15 (Docker), CRS 4.29.0, 2026-10-06. Runs: detect and block with the template as shipped, then block tuned.
+WordPress 7.1.2, MariaDB 11.8.9, BunkerWeb 1.6.20 (Docker), CRS 4.30.0, plugin `wordpress-rule-exclusions` 1.1.0, 2026-12-14. Runs: detect and block with the template as shipped, then block tuned.
 
 | Flow                                                        | Detect               | Block, template    | Block, tuned |
 | ----------------------------------------------------------- | -------------------- | ------------------ | ------------ |
@@ -35,9 +35,9 @@ WordPress 7.1.2, MariaDB 11.8.9, BunkerWeb 1.6.15 (Docker), CRS 4.29.0, 2026-10-
 | REST `PUT` and `DELETE`                                     | pass                 | `405`              | pass         |
 | 21 MB media upload, multipart and raw octet-stream          | pass                 | pass               | pass         |
 | Raw `image/png` media upload                                | pass, 920420 logged  | `403`              | pass         |
-| Classic uploader, 21 MB, file `classic.zip`                 | pass, 932180 logged  | `403`              | pass         |
+| Classic uploader, 21 MB, file `class.zip`                   | pass, 932180 logged  | `403`              | pass         |
 | Settings save, heartbeat, XML-RPC, wp-cron                  | pass                 | pass               | pass         |
-| 80 asset requests, 8 connections                            | pass, 60 limit lines | `429`, then banned | pass         |
+| 80 asset requests, 8 connections                            | pass, 40 limit lines | `429`, then banned | pass         |
 
 Boundary checks on the tuned stack, all `403` with the matching rule id in the log: the uploader path with another field name (`async-upload2`, `file`); field `async-upload` on `admin-ajax.php`, on `/wp-json/wp/v2/media`, on `async-upload.php.bak` and through `/wp-admin/../wp-json/...`; `image/png` on `/wp-json/wp/v2/posts`, `admin-ajax.php`, `/wp-json/wp/v2/media/1` and with `PUT`. A SQL injection string on the excluded media path is still `403`. A `sqlmap/1.7` agent gets `403` (913100, 949110).
 
