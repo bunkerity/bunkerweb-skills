@@ -9,7 +9,7 @@ repos:
       - id: check-yaml
         args: ["--allow-multiple-documents"]
         # Compose merge tags (!reset, !override) are not plain YAML.
-        exclude: ^skills/.*/assets/docker-compose.*\.ya?ml$
+        exclude: ^skills/.*/assets/.*docker-compose.*\.ya?ml$
       - id: check-json
       - id: check-case-conflict
 
@@ -27,6 +27,18 @@ repos:
       - id: flake8
         name: Flake8 Python Linter
         args: ["--max-line-length=160", "--ignore=E266,E402,E501,E722,W503"]
+
+  - repo: https://github.com/lunarmodules/luacheck
+    rev: cc089e3f65acdd1ef8716cc73a3eca24a6b845e4 # frozen: v1.2.0
+    hooks:
+      - id: luacheck
+        files: ^skills/.*/assets/.*\.lua$
+
+  - repo: https://github.com/JohnnyMorganz/StyLua
+    rev: a6433cd8ed974a1dd769d41a46b5008858e58e94 # frozen: v2.5.2
+    hooks:
+      - id: stylua-github
+        files: ^skills/.*/assets/.*\.lua$
 
   - repo: local
     hooks:

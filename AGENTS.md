@@ -4,7 +4,7 @@ Guidance for AI coding agents working in this repository.
 
 ## What this repository is
 
-Official public [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) for operating BunkerWeb, listed on [skills.sh](https://skills.sh) and packaged as a Claude Code plugin marketplace. It contains no runtime code: every change is Markdown, a manifest, an eval case, or a small stdlib-only check script.
+Official public [Agent Skills](https://docs.claude.com/en/docs/claude-code/skills) for operating BunkerWeb, listed on [skills.sh](https://skills.sh) and packaged as a Claude Code plugin marketplace. Skills can ship runnable MIT-licensed examples under `skills/*/assets/`. The scan-hygiene check covers text assets, and pre-commit runs Luacheck and StyLua on Lua examples.
 
 The audience is another agent, run by someone who does not work at Bunkerity. Optimise for that: short, imperative, unambiguous, and correct for the BunkerWeb release in `BUNKERWEB_REF`.
 
