@@ -1,0 +1,218 @@
+skills/bunkerweb-template/references/validation.md
+  s_8f35d0a2083f3b::t_bb0267f59dad1d 9,30
+  s_8f35d0a2083f3b::t_9ea1d8df095445 84
+  s_8f35d0a2083f3b::t_a9e9a92ae2a148 73
+  s_72567a08abaf17::t_b88c2e8908e837 22-28,39,42
+  s_4506dc9b9f6df8::t_c9c31c6c4954fb 13
+  s_8f35d0a2083f3b::t_c26da56713fe15 1-8,10-12,14-15,29,31-38,40-41,43-72,74-83,85-94
+  s_4506dc9b9f6df8::t_4bf57ebf078358 16-21
+evals/template-new-app-a/graders/criteria.md
+  s_43b90525f36ac3::t_30dcb6b4b63468 8
+  s_52f30cb70dae49::t_f771df0481938d 1-7,9-10
+evals/template-review-b/graders/criteria.md
+  s_b4669a487e17d9::t_bc37e29468c962 6
+  s_43b90525f36ac3::t_7ab4eea896d270 1-5
+  s_b4669a487e17d9::t_bfefa2d30262c8 7
+  s_dabf7dc73b6fa5::t_d8d7b1d748e0d0 8
+evals/template-new-app-c/prompt.md
+  s_b4669a487e17d9::t_8ac3435e8038f9 1-15
+scripts/non-settings/bunkerweb-template.txt
+  s_8f35d0a2083f3b::t_97ad313a78db21 1-2
+evals/template-negative/graders/criteria.md
+  s_9eb18b39856ca6::t_58ee97009c77fb 7
+  s_9eb18b39856ca6::t_949752533a1664 1-6,8-9
+evals/template-new-app-c/graders/criteria.md
+  s_b4669a487e17d9::t_bc37e29468c962 1-6,8
+  s_b4669a487e17d9::t_bfefa2d30262c8 7
+CHANGELOG.md
+  s_8f35d0a2083f3b::t_e7cebc524837bf 7-8
+evals/template-review-d/graders/criteria.md
+  s_7e12da51f4d8b3::t_93ff03fe162249 8
+  s_b4669a487e17d9::t_bfefa2d30262c8 7
+  s_b4669a487e17d9::t_bc37e29468c962 1-6
+evals/template-new-app-d/graders/fired.md
+  s_b4669a487e17d9::t_8ac3435e8038f9 1-9
+evals/template-negative/prompt.md
+  s_9eb18b39856ca6::t_949752533a1664 1-6
+skills/bunkerweb-template/SKILL.md
+  s_fa93e5f0b8eee6::t_8d3d6389b66830 81
+  s_10ca02c1c27bab::t_6328f3c4b6b5d3 151
+  s_8d6888cff8bb35::t_5a24c5df30ea0c 154
+  s_8f35d0a2083f3b::t_8657aebea58875 162
+  s_8f35d0a2083f3b::t_a9e9a92ae2a148 20-21,23,179-185
+  s_72567a08abaf17::t_d2b852f32e2bd6 149
+  s_8d6888cff8bb35::t_f9af99ced097e3 152
+  s_8f35d0a2083f3b::t_9f1db218913172 79-80
+  s_10ca02c1c27bab::t_b8d8afa0bc9e68 144-146,148,150,153
+  s_63326aba3d76bf::t_10382e1af849ff 27
+  s_8f35d0a2083f3b::t_38bade23d4d7b1 1-19,22,24-26,28-43,46-48,50,52-54,56-58,61-78,82-143,155-161,163-165,167-169,172-178,186-189
+  s_8f35d0a2083f3b::t_73bd880d129813 44-45,60,166,170-171
+  s_8f35d0a2083f3b::t_9ea1d8df095445 49,51,55,59
+  s_8d6888cff8bb35::t_fcb61fb6fd13a3 147
+evals/template-new-app-b/prompt.md
+  s_43b90525f36ac3::t_a07963da58db8e 1-15
+evals/template-review-c/prompt.md
+  s_b4669a487e17d9::t_8ac3435e8038f9 1-61
+evals/template-review-d/prompt.md
+  s_b4669a487e17d9::t_8ac3435e8038f9 1-61
+evals/template-new-app-c/graders/fired.md
+  s_b4669a487e17d9::t_8ac3435e8038f9 1-9
+evals/template-new-app-b/graders/criteria.md
+  s_43b90525f36ac3::t_c9cfdd2b863a8a 1-5
+  s_dabf7dc73b6fa5::t_d8d7b1d748e0d0 8
+  s_b4669a487e17d9::t_bc37e29468c962 6
+  s_b4669a487e17d9::t_bfefa2d30262c8 7
+evals/template-review-c/graders/criteria.md
+  s_b4669a487e17d9::t_bfefa2d30262c8 7
+  s_5c5b14614c0fc9::t_fe879ee9e05283 8
+  s_b4669a487e17d9::t_bc37e29468c962 1-6
+evals/template-negative/graders/not-fired.md
+  s_9eb18b39856ca6::t_949752533a1664 1-11
+evals/template-review-b/graders/fired.md
+  s_43b90525f36ac3::t_a07963da58db8e 1-9
+evals/template-review-b/prompt.md
+  s_43b90525f36ac3::t_a07963da58db8e 1-61
+evals/template-review-c/graders/fired.md
+  s_b4669a487e17d9::t_8ac3435e8038f9 1-9
+evals/template-review-d/graders/fired.md
+  s_b4669a487e17d9::t_8ac3435e8038f9 1-9
+README.md
+  s_8f35d0a2083f3b::t_e7cebc524837bf 74
+evals/template-new-app-d/graders/criteria.md
+  s_b4669a487e17d9::t_bc37e29468c962 1-6,8
+  s_b4669a487e17d9::t_bfefa2d30262c8 7
+evals/template-new-app-d/prompt.md
+  s_b4669a487e17d9::t_8ac3435e8038f9 1-15
+evals/template-new-app-b/graders/fired.md
+  s_43b90525f36ac3::t_a07963da58db8e 1-9
+evals/template-new-app-a/graders/fired.md
+  s_9eb18b39856ca6::t_218e31e28479c2 1-9
+evals/template-new-app-a/prompt.md
+  s_9eb18b39856ca6::t_b45fbfdf6e707f 1-15
+evals/template-review-a/graders/criteria.md
+  s_52f30cb70dae49::t_a598ac6b32f949 1-10
+evals/template-review-a/graders/fired.md
+  s_9eb18b39856ca6::t_2c1dbb17b55f12 1-9
+evals/template-review-a/prompt.md
+  s_9eb18b39856ca6::t_80851d01d226bb 1-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "b04b3d0bd76ede89fc3b5f9dee99bb1bd3789c29",
+  "prompts": {},
+  "sessions": {
+    "s_10ca02c1c27bab": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ccc1d3da-4111-4a60-8764-52e781b4e265",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_43b90525f36ac3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "688de657-9436-4dca-9f6d-df2a5e2edbb7",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_4506dc9b9f6df8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "dfae419d-2cb3-433c-91fc-29004e4b592a",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_52f30cb70dae49": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9cb4aecb-6aac-4cae-9612-de7200a0b1d5",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_5c5b14614c0fc9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c0f94388-d475-4086-a26a-ea384e951751",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_63326aba3d76bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b043988c-3183-4917-828f-98f7735e9bb9",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_72567a08abaf17": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e67df164-cf42-4612-91c5-3e791915c1bf",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_7e12da51f4d8b3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ec22319d-7d76-4e0a-b1fd-42bb5e73441d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_8d6888cff8bb35": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8558d64f-3f46-48a0-908b-ecd97e0c95fb",
+        "model": "unknown"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_8f35d0a2083f3b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "482bffa8-e3c3-4d03-b877-b30ad7bc5a4c",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_9eb18b39856ca6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8f5efa9a-9d9d-4f5f-bd84-7856b15fa8f0",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_b4669a487e17d9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9b2697af-9a0e-4c04-aa78-cac1a536d97e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_dabf7dc73b6fa5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8f8a9f0f-0f80-4e46-8777-ca382e06108e",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_fa93e5f0b8eee6": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c6f97cbd-9fc5-4034-ade5-b928ee23a3b4",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}
