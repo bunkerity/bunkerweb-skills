@@ -1,0 +1,291 @@
+README.md
+  s_f788af7f51e5a0::t_50905500b6931d 87
+skills/bunkerweb-modsecurity-crs-tuning/reference.md
+  s_f788af7f51e5a0::t_e8d9310befbf33 3,44,53,65,67,88
+  s_f788af7f51e5a0::t_aa3999c27c469c 38-43,45-51
+  s_f788af7f51e5a0::t_d7887005698f3a 52
+scripts/non-settings/bunkerweb-migrate.txt
+  s_f788af7f51e5a0::t_50905500b6931d 10
+skills/bunkerweb-modsecurity-crs-tuning/SKILL.md
+  s_f788af7f51e5a0::t_e8d9310befbf33 8,84,124,143,169
+  s_f788af7f51e5a0::t_aa3999c27c469c 128-139,147-157,167-168,170-173
+  s_f788af7f51e5a0::t_a1ce3bc861534c 43,50-52,57
+  s_f788af7f51e5a0::t_4da0393af1aef1 141
+  s_f788af7f51e5a0::t_356b281e3ff67b 142
+evals/migrate-app-vaultwarden-part-2/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb/references/apps/directus.md
+  s_f788af7f51e5a0::t_bca817caea8a39 8
+skills/bunkerweb/references/apps/forgejo.md
+  s_f788af7f51e5a0::t_ea7a1a9cf69c8f 38
+skills/bunkerweb-migrate-modsecurity/references/mapping.md
+  s_f788af7f51e5a0::t_aa3999c27c469c 11
+  s_f788af7f51e5a0::t_d01431060061b0 3,5,43
+evals/migrate-apache-vhost-part-1/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+scripts/non-settings/bunkerweb-migrate-modsecurity.txt
+  s_f788af7f51e5a0::t_50905500b6931d 4
+evals/migrate-swag-subdomain-conf-part-1a/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb-migrate-haproxy/SKILL.md
+  s_f788af7f51e5a0::t_19b351e307483e 48
+  s_f788af7f51e5a0::t_d01431060061b0 8
+scripts/non-settings/bunkerweb-migrate-apache.txt
+  s_f788af7f51e5a0::t_50905500b6931d 4
+skills/bunkerweb-migrate-apache/references/mapping.md
+  s_f788af7f51e5a0::t_aa3999c27c469c 30
+  s_f788af7f51e5a0::t_d01431060061b0 3
+evals/migrate-nginx-conf-part-2/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb-troubleshooting/SKILL.md
+  s_f788af7f51e5a0::t_da2b2d56b7d3b1 8,53,70
+  s_f788af7f51e5a0::t_6e9c8a147dfa0f 32
+  s_f788af7f51e5a0::t_aa3999c27c469c 43
+skills/bunkerweb-migrate/SKILL.md
+  s_f788af7f51e5a0::t_19b351e307483e 64
+  s_f788af7f51e5a0::t_d01431060061b0 8
+evals/migrate-modsecurity-crs-exclusions-part-1/graders/criteria.md
+  s_f788af7f51e5a0::t_8ac59c83bfb2d6 8
+evals/migrate-app-nextcloud-part-2/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/migrate-modsecurity-crs-exclusions-part-2/graders/criteria.md
+  s_f788af7f51e5a0::t_8ac59c83bfb2d6 9
+skills/bunkerweb/references/autoconf.md
+  s_f788af7f51e5a0::t_2a6fc85937b496 185
+  s_f788af7f51e5a0::t_0561ecb648ea3a 3,26,41,57,168
+skills/bunkerweb-migrate-nginx-proxy-manager/SKILL.md
+  s_f788af7f51e5a0::t_d01431060061b0 8,92
+  s_f788af7f51e5a0::t_19b351e307483e 48
+evals/migrate-traefik-labels-part-1/graders/criteria.md
+  s_f788af7f51e5a0::t_8ac59c83bfb2d6 11
+skills/bunkerweb/references/kubernetes.md
+  s_f788af7f51e5a0::t_9769527f1bd596 3,9,15,20,87,101,106,132
+skills/bunkerweb-troubleshooting/references/modules.md
+  s_f788af7f51e5a0::t_da2b2d56b7d3b1 3,9,17,31
+evals/router-docker-reverse-proxy/graders/criteria.md
+  s_f788af7f51e5a0::t_8ac59c83bfb2d6 8
+evals/migrate-nginx-proxy-manager-access-list-part-2/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/troubleshooting-banned/graders/criteria.md
+  s_f788af7f51e5a0::t_8ac59c83bfb2d6 9,11,13
+skills/bunkerweb/references/apps/paperless-ngx.md
+  s_f788af7f51e5a0::t_ea7a1a9cf69c8f 24
+skills/bunkerweb/references/docker.md
+  s_f788af7f51e5a0::t_b3319e992e0706 3,11,32,45,132
+evals/migrate-app-nextcloud-part-1a/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb-migrate-caddy/references/mapping.md
+  s_f788af7f51e5a0::t_d01431060061b0 3
+evals/migrate-traefik-labels-part-1/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+BUNKERWEB_REF
+  s_f788af7f51e5a0::t_50905500b6931d 1
+skills/bunkerweb/references/apps/home-assistant.md
+  s_f788af7f51e5a0::t_bca817caea8a39 10
+evals/migrate-ingress-nginx-annotations-part-2/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/migrate-app-nextcloud-part-1b/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+scripts/non-settings/bunkerweb-migrate-haproxy.txt
+  s_f788af7f51e5a0::t_50905500b6931d 3
+skills/bunkerweb/SKILL.md
+  s_5c2a49faf5b7a9::t_f464f1677bdcff 40
+  s_f788af7f51e5a0::t_5ab1ce56b1d867 8,41,46,50,54,72,86
+evals/migrate-swag-subdomain-conf-part-1b/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb-migrate-ingress-nginx/references/mapping.md
+  s_f788af7f51e5a0::t_d01431060061b0 3
+skills/bunkerweb/references/apps/drupal.md
+  s_f788af7f51e5a0::t_1843f8aa82071c 10
+  s_f788af7f51e5a0::t_bca817caea8a39 9
+evals/migrate-app-wordpress-b/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/migrate-swag-subdomain-conf-part-2/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb-migrate-traefik/references/verified-live.md
+  s_f788af7f51e5a0::t_d708339427238a 32
+evals/migrate-fallback-envoy/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb-migrate-nginx/references/mapping.md
+  s_f788af7f51e5a0::t_d01431060061b0 3
+evals/crs-scoped-exclusion/graders/criteria.md
+  s_f788af7f51e5a0::t_8ac59c83bfb2d6 9
+skills/bunkerweb-migrate-ingress-nginx/SKILL.md
+  s_f788af7f51e5a0::t_d01431060061b0 8
+  s_f788af7f51e5a0::t_19b351e307483e 50
+evals/migrate-haproxy-cfg-part-1/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb/references/apps/synapse.md
+  s_f788af7f51e5a0::t_bca817caea8a39 3
+skills/bunkerweb-migrate-modsecurity/SKILL.md
+  s_f788af7f51e5a0::t_19b351e307483e 48
+  s_dff73fe0d2c1bf::t_b152b475f5c3db 74
+  s_f788af7f51e5a0::t_d01431060061b0 8,71,73
+skills/bunkerweb/references/apps/xen-orchestra.md
+  s_f788af7f51e5a0::t_bca817caea8a39 3
+evals/router-kubernetes-ingress/graders/criteria.md
+  s_f788af7f51e5a0::t_8ac59c83bfb2d6 8,12
+evals/troubleshooting-banned/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+CONTRIBUTING.md
+  s_f788af7f51e5a0::t_50905500b6931d 44
+skills/bunkerweb/references/apps/tuwunel.md
+  s_f788af7f51e5a0::t_bca817caea8a39 3
+skills/bunkerweb-migrate-nginx-proxy-manager/references/verified-live.md
+  s_f788af7f51e5a0::t_d708339427238a 41
+skills/bunkerweb/references/apps/netbird.md
+  s_f788af7f51e5a0::t_ea7a1a9cf69c8f 3,5
+skills/bunkerweb-migrate-modsecurity/references/verified-live.md
+  s_f788af7f51e5a0::t_4576a790ef811b 5-6
+skills/bunkerweb/references/apps/vaultwarden.md
+  s_5c2a49faf5b7a9::t_799891fe2716ef 10
+evals/migrate-apache-vhost-part-2/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/migrate-nginx-conf-part-1b/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb-migrate-apache/references/verified-live.md
+  s_f788af7f51e5a0::t_d708339427238a 21
+skills/bunkerweb-migrate-nginx/SKILL.md
+  s_f788af7f51e5a0::t_d01431060061b0 8
+  s_f788af7f51e5a0::t_19b351e307483e 50
+evals/migrate-ingress-nginx-annotations-part-1/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/migrate-haproxy-cfg-part-2/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/migrate-modsecurity-crs-exclusions-part-2/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/migrate-traefik-middlewares-part-2/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+scripts/non-settings/bunkerweb-modsecurity-crs-tuning.txt
+  s_f788af7f51e5a0::t_b9e6f4012075c4 6
+evals/migrate-traefik-middlewares-part-1/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb-migrate-haproxy/references/mapping.md
+  s_f788af7f51e5a0::t_d01431060061b0 3
+  s_f788af7f51e5a0::t_aa3999c27c469c 33
+evals/migrate-caddy-caddyfile-part-2/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/migrate-app-home-assistant-part-2/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/migrate-caddy-caddyfile-part-1/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/migrate-app-vaultwarden-part-1/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb/references/apps/keycloak.md
+  s_e46db101740f56::t_7f31f40647c6e7 9
+  s_f788af7f51e5a0::t_ea7a1a9cf69c8f 14
+evals/crs-scoped-exclusion/prompt.md
+  s_f788af7f51e5a0::t_8ac59c83bfb2d6 6
+evals/migrate-app-vaultwarden-part-3/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/migrate-traefik-labels-part-2/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/migrate-app-authentik/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb/references/apps/jellyfin.md
+  s_f788af7f51e5a0::t_1843f8aa82071c 24
+  s_f788af7f51e5a0::t_bca817caea8a39 3
+skills/bunkerweb-migrate-traefik/references/mapping.md
+  s_f788af7f51e5a0::t_d01431060061b0 3,51-53
+skills/bunkerweb-migrate-swag/SKILL.md
+  s_f788af7f51e5a0::t_19b351e307483e 48
+  s_f788af7f51e5a0::t_d01431060061b0 8,75
+evals/troubleshooting-modsec-403/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/migrate-modsecurity-crs-exclusions-part-1/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/crs-exclusion-not-loaded/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/migrate-nginx-conf-part-1a/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb-migrate-haproxy/references/verified-live.md
+  s_f788af7f51e5a0::t_d708339427238a 23
+evals/migrate-nginx-proxy-manager-access-list-part-1/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb/references/all-in-one.md
+  s_f788af7f51e5a0::t_0aabb58a28b828 3,26,71,84
+skills/bunkerweb-migrate-caddy/SKILL.md
+  s_f788af7f51e5a0::t_d01431060061b0 8
+  s_f788af7f51e5a0::t_19b351e307483e 48
+evals/troubleshooting-not-applied/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+evals/migrate-app-vaultwarden-part-1/graders/criteria.md
+  s_f788af7f51e5a0::t_8ac59c83bfb2d6 11
+skills/bunkerweb/references/apps/grafana.md
+  s_5c2a49faf5b7a9::t_799891fe2716ef 11
+  s_f788af7f51e5a0::t_ac4a02070030e3 14
+skills/bunkerweb-migrate-nginx-proxy-manager/references/mapping.md
+  s_f788af7f51e5a0::t_d01431060061b0 3
+skills/bunkerweb-migrate-swag/references/mapping.md
+  s_f788af7f51e5a0::t_d01431060061b0 3,63
+  s_f788af7f51e5a0::t_aa3999c27c469c 61-62,64-68
+evals/migrate-app-wordpress-a/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb/references/apps/seafile.md
+  s_f788af7f51e5a0::t_bca817caea8a39 3
+  s_f788af7f51e5a0::t_1843f8aa82071c 20
+skills/bunkerweb-migrate-caddy/references/verified-live.md
+  s_f788af7f51e5a0::t_d708339427238a 30
+CHANGELOG.md
+  s_f788af7f51e5a0::t_6be9f421191b6c 7-8
+skills/bunkerweb/references/linux.md
+  s_f788af7f51e5a0::t_2750b6f87d1455 3,11,24-25,28,33,74,77-78,81
+skills/bunkerweb-migrate-swag/references/verified-live.md
+  s_f788af7f51e5a0::t_d708339427238a 29
+skills/bunkerweb/references/apps/pi-hole.md
+  s_f788af7f51e5a0::t_bca817caea8a39 3
+  s_f788af7f51e5a0::t_ea7a1a9cf69c8f 26
+evals/migrate-app-home-assistant-part-1/prompt.md
+  s_f788af7f51e5a0::t_f45cdf296bd3f2 6
+skills/bunkerweb-migrate-apache/SKILL.md
+  s_f788af7f51e5a0::t_d01431060061b0 8
+  s_f788af7f51e5a0::t_19b351e307483e 48
+skills/bunkerweb-migrate-traefik/SKILL.md
+  s_f788af7f51e5a0::t_19b351e307483e 48
+  s_f788af7f51e5a0::t_d01431060061b0 8,76
+skills/bunkerweb-migrate-nginx/references/verified-live.md
+  s_f788af7f51e5a0::t_d708339427238a 32
+skills/bunkerweb/references/apps/nextcloud.md
+  s_f788af7f51e5a0::t_bca817caea8a39 3
+  s_f788af7f51e5a0::t_1843f8aa82071c 18
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "427603926f9a98030c18edeb0abcb10fd4511c41",
+  "prompts": {},
+  "sessions": {
+    "s_5c2a49faf5b7a9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "0e2fc0af-fdca-4132-9551-d2d1159364f3",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_dff73fe0d2c1bf": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a5310cb5-967a-4f25-ab1e-0e913786469d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_e46db101740f56": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "fd17a413-9c7c-45bd-8cae-547814cfd4b3",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_f788af7f51e5a0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "442aaec4-3113-4c46-a881-f433d713e840",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}
