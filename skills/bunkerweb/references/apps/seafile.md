@@ -1,6 +1,6 @@
 # Seafile behind BunkerWeb
 
-Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/seafile. Read at hub commit `4ba433a` (2026-09-19); the hub states no BunkerWeb version, it uses the 1.6 template format and every setting name exists at v1.6.15. Run live against BunkerWeb 1.6.15, see `## Verified live`.
+Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/seafile. Read at hub commit `4ba433a` (2026-09-19); the hub states no BunkerWeb version, it uses the 1.6 template format and every setting name exists at v1.6.20. Run live against BunkerWeb 1.6.15, see `## Verified live`.
 
 - **Stop `X-Forwarded-Protocol`, or every request gets `400`.** BunkerWeb sends both `X-Forwarded-Proto` and `X-Forwarded-Protocol`. Seafile's web server (gunicorn) rejects a request that carries both, with a bare "Bad Request" page that never reaches the app log. The template does not handle this. Set `REVERSE_PROXY_HEADERS` to `X-Forwarded-Protocol ""`: a header you name there replaces BunkerWeb's default of the same name, and nginx omits a header whose value is empty.
 - **Seafile side.** `SEAFILE_SERVER_PROTOCOL=https` and `SEAFILE_SERVER_HOSTNAME` set to the public name. With the 13.x image, WebDAV is off until `enabled = true` in `seafdav.conf` under the data volume, then restart the container.
@@ -17,7 +17,7 @@ SecRule REQUEST_METHOD "@streq POST" "id:9005301,phase:1,pass,nolog,chain"
    "setvar:'tx.restricted_headers_basic=/content-encoding/ /proxy/ /lock-token/ /if/ /x-http-method-override/ /x-http-method/ /x-method-override/ /x-middleware-subrequest/ /expect/'"
 ```
 
-The first lets WebDAV clients `PUT` a file with its own content type (rule `920420`). The second lets the web UI's chunked upload send `Content-Range` (rule `920450`); the list is CRS 4.29's default minus `/content-range/`, so copy the current default from rule `901165` after a CRS upgrade.
+The first lets WebDAV clients `PUT` a file with its own content type (rule `920420`). The second lets the web UI's chunked upload send `Content-Range` (rule `920450`); the list is the CRS 4 default (identical in 4.29.0 and 4.30.0) minus `/content-range/`, so copy the current default from rule `901165` after a CRS upgrade.
 
 - **Non-standard public port.** BunkerWeb sends `Host` without the port. A WebDAV `MOVE` whose `Destination` includes the port got `502`, and a login `POST` whose `Origin` includes it got `403`. This only shows up on a test port, not on 443.
 

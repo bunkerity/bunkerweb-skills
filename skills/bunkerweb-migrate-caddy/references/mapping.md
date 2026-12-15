@@ -1,6 +1,6 @@
 # Mapping: Caddy to BunkerWeb
 
-Verified at BunkerWeb v1.6.15 for every BunkerWeb name. Caddyfile directive names are Caddy's: check them against the user's Caddy version (for example `basicauth` became `basic_auth` in 2.8). Per-service settings are `<server_name>_<SETTING>` with `MULTISITE=yes`, or `bunkerweb.<SETTING>` labels with autoconf. The [`bunkerweb-migrate-nginx`](https://github.com/bunkerity/bunkerweb-skills/tree/main/skills/bunkerweb-migrate-nginx) skill covers the settings named here in more detail.
+Verified at BunkerWeb v1.6.20 for every BunkerWeb name. Caddyfile directive names are Caddy's: check them against the user's Caddy version (for example `basicauth` became `basic_auth` in 2.8). Per-service settings are `<server_name>_<SETTING>` with `MULTISITE=yes`, or `bunkerweb.<SETTING>` labels with autoconf. The [`bunkerweb-migrate-nginx`](https://github.com/bunkerity/bunkerweb-skills/tree/main/skills/bunkerweb-migrate-nginx) skill covers the settings named here in more detail.
 
 ## Mapping
 

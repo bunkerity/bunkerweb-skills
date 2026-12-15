@@ -1,6 +1,6 @@
 # Mapping: ingress-nginx to BunkerWeb
 
-Every BunkerWeb name here is verified at v1.6.15 (`src/common/core/<plugin>/plugin.json`, `src/autoconf/controllers/`). ingress-nginx annotation names are the controller's own: check them against the user's version. The column "Run" says whether the row was exercised against a live ingress-nginx `v1.15.1` beside BunkerWeb 1.6.15 (details in [verified-live.md](verified-live.md)) or only read from the settings files.
+Every BunkerWeb name here is verified at v1.6.20 (`src/common/core/<plugin>/plugin.json`, `src/autoconf/controllers/`). ingress-nginx annotation names are the controller's own: check them against the user's version. The column "Run" says whether the row was exercised against a live ingress-nginx `v1.15.1` beside BunkerWeb 1.6.15 (details in [verified-live.md](verified-live.md)) or only read from the settings files.
 
 ## Where a setting goes
 

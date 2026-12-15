@@ -35,7 +35,7 @@ SecRule REQUEST_FILENAME "@rx ^/api/v1/repos/[^/]+/[^/]+/(?:issues|pulls|content
 SecRule REQUEST_METHOD "@rx ^(?:POST|PUT|PATCH)$" "t:none,nolog"
 ```
 
-The tested fields were `ARGS:json.body`, `json.title`, `json.content`, `json.message` on those API routes, and `ARGS:content`, `title`, `commit_summary`, `commit_message` on `issues/new`, `issues/<n>/comments`, `pulls/<n>/comments`, `_new/...` and `_edit/...`. `attack-sqli` is deliberately not listed: no `942xxx` rule fired on code snippets, and a SQL injection string in the excluded field still got `403`. In a Compose `environment:` block write each `$` as `$$`. A target regex (`ARGS:/re/`) loads without error and does nothing at 1.6.15, so list the field names; `ctl:ruleRemoveTargetByTag` and `ctl:ruleRemoveTargetById` with a literal name or `REQUEST_FILENAME` do work.
+The tested fields were `ARGS:json.body`, `json.title`, `json.content`, `json.message` on those API routes, and `ARGS:content`, `title`, `commit_summary`, `commit_message` on `issues/new`, `issues/<n>/comments`, `pulls/<n>/comments`, `_new/...` and `_edit/...`. `attack-sqli` is deliberately not listed: no `942xxx` rule fired on code snippets, and a SQL injection string in the excluded field still got `403`. In a Compose `environment:` block write each `$` as `$$`. A target regex (`ARGS:/re/`) loads without error and does nothing (seen on 1.6.15; the v1.6.20 engine still compares the target with the variable's literal name, `src/deps/src/modsecurity/src/rule_with_operator.cc`), so list the field names; `ctl:ruleRemoveTargetByTag` and `ctl:ruleRemoveTargetById` with a literal name or `REQUEST_FILENAME` do work.
 
 ## Verified live
 

@@ -1,6 +1,6 @@
 # Pi-hole behind BunkerWeb
 
-Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/pi-hole. Read at hub commit `4ba433a` (2026-09-19); the hub states no BunkerWeb version, it uses the 1.6 template format and every setting name exists at v1.6.15. The template was run as shipped, then changed where the live run showed a problem; see `## Verified live`.
+Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/pi-hole. Read at hub commit `4ba433a` (2026-09-19); the hub states no BunkerWeb version, it uses the 1.6 template format and every setting name exists at v1.6.20. The template was run as shipped, then changed where the live run showed a problem; see `## Verified live`.
 
 - **Upstream and paths.** Proxy to the container's port `80`. Pi-hole v6 serves the UI on `/admin/` and the REST API on `/api/`. The template's README advises against serving it from the domain root, which widens the attack surface.
 - **Root path.** Pi-hole answers `/` with `403` unless the `Host` header is its own name (`pi.hole`), so a browser opening the bare domain gets an error that also counts as a bad-behavior hit. Set `REVERSE_PROXY_CUSTOM_HOST` to `pi.hole` (no `_1` suffix: that setting is per service) and `/` redirects to `/admin/`. Or tell users to open `/admin/` directly.
@@ -23,7 +23,7 @@ SecRule REQUEST_FILENAME "@streq /api/config" "id:10000400,phase:1,pass,nolog,t:
 SecRule REQUEST_METHOD "@streq PATCH" "t:none,nolog"
 ```
 
-List field names: a regex target (`ARGS:/re/`) loads and does nothing at 1.6.15. If you change another path-valued setting and get `403`, find the `930120` line in the log and add its `json.config...` name. A free-text comment holding a path such as `/etc/passwd` is still blocked (`930120`, `932160`), which is the intended behavior. Regex domains such as `(\.|^)ads?\.` and `select * from groups` in a comment passed with no exclusion.
+List field names: a regex target (`ARGS:/re/`) loads and does nothing (seen on 1.6.15; the v1.6.20 engine still compares the target with the variable's literal name, `src/deps/src/modsecurity/src/rule_with_operator.cc`). If you change another path-valued setting and get `403`, find the `930120` line in the log and add its `json.config...` name. A free-text comment holding a path such as `/etc/passwd` is still blocked (`930120`, `932160`), which is the intended behavior. Regex domains such as `(\.|^)ads?\.` and `select * from groups` in a comment passed with no exclusion.
 
 ## Verified live
 

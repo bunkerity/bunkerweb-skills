@@ -1,7 +1,7 @@
 # Tokens used by bunkerweb-migrate-modsecurity that are not BunkerWeb settings. One per line, source after the #.
 CUSTOM_CONF_SERVER_HTTP  # prefix of the CUSTOM_CONF_<TYPE>_<NAME> env var and bunkerweb.* label (src/autoconf/controllers/DockerController.py, docs/advanced.md)
 CUSTOM_CONF_MODSEC  # same pattern, MODSEC type (src/autoconf/controllers/DockerController.py)
-CUSTOM_CONF_MODSEC_CRS  # prefix of the <SERVICE>_CUSTOM_CONF_MODSEC_CRS_<NAME> scheduler env var (src/common/gen/save_config.py:23-24 at v1.6.15)
+CUSTOM_CONF_MODSEC_CRS  # prefix of the <SERVICE>_CUSTOM_CONF_MODSEC_CRS_<NAME> scheduler env var (src/common/gen/save_config.py:23-24 at v1.6.20)
 BLOCKING_PARANOIA  # owasp/modsecurity-crs 4.x container env var, written into crs-setup.conf by /docker-entrypoint.d/95-configure-rules.sh (read in the image)
 DETECTION_PARANOIA  # same, rule 900001
 ANOMALY_INBOUND  # same, rule 900110

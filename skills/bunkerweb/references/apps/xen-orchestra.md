@@ -1,6 +1,6 @@
 # Xen Orchestra behind BunkerWeb
 
-Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/xen-orchestra. Read at hub commit `4ba433a` (2026-09-19); the hub states no BunkerWeb version, it uses the 1.6 template format and every setting name exists at v1.6.15. The template was run as shipped and then changed where the live run showed a problem; see `## Verified live`.
+Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/xen-orchestra. Read at hub commit `4ba433a` (2026-09-19); the hub states no BunkerWeb version, it uses the 1.6 template format and every setting name exists at v1.6.20. The template was run as shipped and then changed where the live run showed a problem; see `## Verified live`.
 
 - **Upstream.** The container (`ronivay/xen-orchestra`) listens on port `80`. The template proxies `/` to it with `REVERSE_PROXY_WS` on. That is required: the web UI and every client talk JSON-RPC over a WebSocket at `/api/`, and the handshake got `101` through the proxy.
 - **Entry paths.** `/` redirects to `/signin`; the old UI is under `/v5/` and the new one under `/v6/`, both redirects. The REST API is under `/rest/v0/` and takes the `authenticationToken` cookie or a token.

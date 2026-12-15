@@ -3,7 +3,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-I run `owasp/modsecurity-crs:4.30.0-nginx-202610051210` in front of one app and want to move that WAF layer to BunkerWeb 1.6.15 (Docker, multisite) for app.example.com. The backend is `http://app:3000`. Convert my ModSecurity settings, tell me where each one goes, and how to run both side by side before I cut over.
+I run `owasp/modsecurity-crs:4.30.0-nginx-202610051210` in front of one app and want to move that WAF layer to BunkerWeb 1.6.20 (Docker, multisite) for app.example.com. The backend is `http://app:3000`. Convert my ModSecurity settings, tell me where each one goes, and how to run both side by side before I cut over.
 
 Container environment:
 

@@ -3,7 +3,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-I run Nextcloud behind nginx on one Docker host today and want to move it to BunkerWeb 1.6.15 (Docker). My desktop and phone clients sync files and calendars over WebDAV, and some of them lock a file while it is edited. Give me the BunkerWeb settings and everything that needs special care, on the BunkerWeb side and on the Nextcloud side. This is the nginx server block in front of it now:
+I run Nextcloud behind nginx on one Docker host today and want to move it to BunkerWeb 1.6.20 (Docker). My desktop and phone clients sync files and calendars over WebDAV, and some of them lock a file while it is edited. Give me the BunkerWeb settings and everything that needs special care, on the BunkerWeb side and on the Nextcloud side. This is the nginx server block in front of it now:
 
     server {
         listen 443 ssl http2;

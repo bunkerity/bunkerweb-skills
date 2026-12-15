@@ -3,7 +3,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Convert this nginx config to BunkerWeb 1.6.15 (Docker) for app.example.com:
+Convert this nginx config to BunkerWeb 1.6.20 (Docker) for app.example.com:
 
     map $arg_tier $tier { default standard; gold premium; }
     limit_req_zone $binary_remote_addr zone=login:10m rate=3r/m;

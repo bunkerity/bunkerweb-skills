@@ -3,7 +3,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Convert this HAProxy config to BunkerWeb 1.6.15 (Docker, multisite) for shop.example.com:
+Convert this HAProxy config to BunkerWeb 1.6.20 (Docker, multisite) for shop.example.com:
 
     defaults
         mode http

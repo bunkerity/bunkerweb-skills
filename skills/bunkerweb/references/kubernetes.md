@@ -1,23 +1,23 @@
 # BunkerWeb on Kubernetes
 
-Verified at v1.6.15, Helm chart `1.1.0` (appVersion `1.6.15`). Sources: `docs/integrations.md` (Kubernetes), `docs/quickstart-guide.md`, `src/autoconf/controllers/IngressController.py`, and the chart at tag `v1.1.0` of [bunkerweb-helm](https://github.com/bunkerity/bunkerweb-helm) rendered with `helm template`. The chart repository index at `https://repo.bunkerweb.io/charts` lists `1.1.0` with appVersion `1.6.15`. The chart `1.1.0` path was run on minikube by the ingress-nginx migration skill; see its [verified live results](https://github.com/bunkerity/bunkerweb-skills/blob/main/skills/bunkerweb-migrate-ingress-nginx/references/verified-live.md). Other behaviour here is checked against the controller source.
+Verified at v1.6.20, Helm chart `1.6.0` (appVersion `1.6.20`). Sources: `docs/integrations.md` (Kubernetes), `docs/quickstart-guide.md`, `src/autoconf/controllers/IngressController.py`, `src/autoconf/controllers/KubernetesController.py`, and the chart at tag `v1.6.0` of [bunkerweb-helm](https://github.com/bunkerity/bunkerweb-helm) rendered with `helm template` and the values below. The chart repository index at `https://repo.bunkerweb.io/charts` lists `1.6.0` with appVersion `1.6.20`. The chart `1.6.0` was rendered, not run on a cluster. The path was run on minikube with chart `1.1.0` (BunkerWeb 1.6.15) by the ingress-nginx migration skill; see its [verified live results](https://github.com/bunkerity/bunkerweb-skills/blob/main/skills/bunkerweb-migrate-ingress-nginx/references/verified-live.md). Other behaviour here is checked against the controller source.
 
 The chart installs BunkerWeb workers, a controller (the `bw-autoconf` image run as an Ingress controller), a scheduler, and by default MariaDB, Redis and the web UI. The controller turns Ingress objects into BunkerWeb services; the scheduler reads the settings, builds the configuration and pushes it to the workers.
 
 ## Prerequisites
 
-- Kubernetes 1.19 or later, Helm 3.8 or later, and a PersistentVolume provisioner (MariaDB, Redis and the UI keep data on volumes).
+- Kubernetes 1.21 or later, Helm 3, and a PersistentVolume provisioner (MariaDB, Redis and the UI keep data on volumes).
 - RBAC for the controller. The chart creates it.
 - DNS records for your hosts pointing at the BunkerWeb `LoadBalancer` address.
 
 ## Install
 
-Pin the chart version. `1.1.0` is the chart release built for BunkerWeb 1.6.15.
+Pin the chart version. `1.6.0` is the chart release built for BunkerWeb 1.6.20.
 
 ```bash
 helm repo add bunkerweb https://repo.bunkerweb.io/charts
 helm repo update
-helm install bunkerweb bunkerweb/bunkerweb --version 1.1.0 --namespace bunkerweb --create-namespace -f values.yaml
+helm install bunkerweb bunkerweb/bunkerweb --version 1.6.0 --namespace bunkerweb --create-namespace -f values.yaml
 ```
 
 A `values.yaml` for a first, safe rollout. The passwords below replace the chart's default `changeme`; use `settings.existingSecret` instead for anything real.
@@ -84,7 +84,7 @@ The chart sets `KUBERNETES_REVERSE_PROXY_SUFFIX_START=0` on the controller: the 
 Annotation rules, from the controller source:
 
 - `bunkerweb.io/<host>_<SETTING>` applies to that host only. `bunkerweb.io/<SETTING>` without a host applies to every host in that Ingress, which is the same thing when the Ingress has one host. Neither reaches other Ingresses.
-- Values are strings, so quote them. The setting names are the ones in `src/common/settings.json` and the plugin `plugin.json` files: `USE_ANTIBOT` takes `no`, `cookie`, `javascript`, `captcha`, `recaptcha`, `hcaptcha`, `turnstile`, `mcaptcha` or `capjs`.
+- Values are strings, so quote them. The setting names are the ones in `src/common/settings.json` and the plugin `plugin.json` files: `USE_ANTIBOT` takes `no`, `cookie`, `javascript`, `captcha`, `recaptcha`, `hcaptcha`, `turnstile`, `mcaptcha`, `capjs` or `altcha`.
 - `SERVER_NAME` cannot be set by annotation; the Ingress `host` sets it. A rule without a `host` is ignored.
 - A `tls:` block with a Secret holding `tls.crt` and `tls.key` becomes a custom certificate for that host. Without it, `AUTO_LETS_ENCRYPT` obtains one (the values above turn it on for every service; an Ingress can set `bunkerweb.io/AUTO_LETS_ENCRYPT` itself).
 
@@ -98,12 +98,12 @@ Annotation rules, from the controller source:
 ## Apply a change
 
 - Change an annotation: edit the Ingress and `kubectl apply`. The controller sees the event, the scheduler regenerates and the workers reload; nothing restarts.
-- Change a default: edit `values.yaml` and run `helm upgrade bunkerweb bunkerweb/bunkerweb --version 1.1.0 --namespace bunkerweb -f values.yaml`. The scheduler pod restarts and re-pushes.
+- Change a default: edit `values.yaml` and run `helm upgrade bunkerweb bunkerweb/bunkerweb --version 1.6.0 --namespace bunkerweb -f values.yaml`. The scheduler pod restarts and re-pushes.
 - Check: `kubectl -n bunkerweb logs deploy/controller-bunkerweb` for the controller and `kubectl -n bunkerweb logs deploy/scheduler-bunkerweb` for the scheduler.
 
 ## Upgrade
 
-Full procedure: [docs/upgrading.md at v1.6.15](https://github.com/bunkerity/bunkerweb/blob/v1.6.15/docs/upgrading.md). Chart upgrades are `helm repo update`, `helm search repo bunkerweb/bunkerweb --versions` to see which chart carries which appVersion, then `helm upgrade ... --version <new>`. Back up the MariaDB volume first. There is no downgrade migration.
+Full procedure: [docs/upgrading.md at v1.6.20](https://github.com/bunkerity/bunkerweb/blob/v1.6.20/docs/upgrading.md). Chart upgrades are `helm repo update`, `helm search repo bunkerweb/bunkerweb --versions` to see which chart carries which appVersion, then `helm upgrade ... --version <new>`. Back up the MariaDB volume first. There is no downgrade migration.
 
 ## Verify
 
@@ -129,7 +129,7 @@ It returns the page in `detect` mode and `403` once `securityMode` is `block`. I
 
 - **`duplicate location` on reload.** A redirect and a generated proxy location for the same path collide: the minikube run hit this with `/old` as both an Ingress path and `REDIRECT_FROM`. Do not generate both locations for that path; inspect the rendered redirect and reverse-proxy configs before retrying.
 - **`invalid variable name` on reload.** A pasted ingress-nginx regex such as `/zz(/|$)(.*)` stays a plain location and is also emitted in `X-Forwarded-Prefix`; the minikube run failed the nginx config check. Keep the Ingress path a plain absolute path and put the regex, starting with `^`, in the matching `bunkerweb.io/REVERSE_PROXY_URL` annotation.
-- **Another Ingress controller in the cluster.** With `settings.kubernetes.ingressClass` empty (the chart default) the 1.6.15 controller processes Ingresses of every class. The chart's `skipForeignClasses` needs 1.6.16 or later. Set `ingressClass: "bunkerweb"` and `ingressClassName: bunkerweb` on your Ingresses.
+- **Another Ingress controller in the cluster.** With `settings.kubernetes.ingressClass` empty (the chart default) the controller handles every Ingress except those whose IngressClass names another controller: the chart's `skipForeignClasses` is on by default and needs BunkerWeb 1.6.16 or later, and an Ingress with no class is still handled. Set `ingressClass: "bunkerweb"` and `ingressClassName: bunkerweb` on your Ingresses: with a class set, the controller matches `spec.ingressClassName` only, so the `kubernetes.io/ingress.class` annotation does not select an Ingress.
 - **Default passwords.** The chart ships `changeme` for MariaDB, Redis and the UI admin. Change them or use `settings.existingSecret`.
 - **Worker API token.** The chart generates a cluster-wide `API_TOKEN` (`settings.apiToken`) and keeps it in a Secret. Treat it as an admin credential, and do not render the chart with `helm template` in GitOps without setting `settings.apiToken.generate: false` and your own Secret.
 - **Quoting.** An annotation value of `yes` or `no` unquoted is a YAML boolean and Kubernetes rejects the object. Quote every value.

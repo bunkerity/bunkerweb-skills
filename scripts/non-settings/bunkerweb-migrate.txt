@@ -7,4 +7,4 @@ MODSEC_CRS  # custom config type, same regex
 CRS_PLUGINS_BEFORE  # custom config type, same regex
 CRS_PLUGINS_AFTER  # custom config type, same regex
 DOCKER_HOST  # Docker client environment variable read by bw-autoconf (docs/integrations.md, Docker autoconf stack)
-CUSTOM_CONF_MODSEC_CRS  # prefix of the <SERVICE>_CUSTOM_CONF_MODSEC_CRS_<NAME> scheduler env var (src/common/gen/save_config.py:23-24 at v1.6.15)
+CUSTOM_CONF_MODSEC_CRS  # prefix of the <SERVICE>_CUSTOM_CONF_MODSEC_CRS_<NAME> scheduler env var (src/common/gen/save_config.py:23-24 at v1.6.20)

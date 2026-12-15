@@ -4,6 +4,8 @@ All notable updates to the skill collection live here. Keep the newest entries a
 
 ## Unreleased
 
+- [@TheophileDiot] Move every skill to BunkerWeb 1.6.20: pin the images and the Helm chart `1.6.0`, re-verify the settings, defaults, log lines and docs links at the tag, correct what changed (rule ids in the 9,800,000 range, NGINX 1.30.9, Fedora 44 and 45, the CRS 4.30.0 `+json` rule, the rewrite access-phase fix, the ban TLS drop, setting contexts and time defaults), keep the 1.6.15 live-run records attributed to 1.6.15, and update the eval prompts and graders that name the release.
+
 - [@TheophileDiot] Start the `bunkerweb-mcp` 0.8.0 MCP server from the Claude Code plugin with `uvx`, read-only by default (`BUNKERWEB_MCP_READ_ONLY=false` turns on the write tools), with the bundled skills and the remote search service left off, and bump the plugin to 0.2.0.
 
 - [@TheophileDiot] Make every `SKILL.md` frontmatter strict YAML so the `skills` CLI no longer skips three skills (reword the `: ` in the `bunkerweb`, ingress-nginx and ModSecurity migration descriptions), and make `scripts/validate.py` reject an unquoted frontmatter value holding `: ` or ` #`.

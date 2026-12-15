@@ -1,6 +1,6 @@
 # BunkerWeb on Linux packages
 
-Verified at v1.6.15. Source: `docs/integrations.md` (Linux), `docs/quickstart-guide.md`, `docs/upgrading.md`, and `src/linux/scripts/` (`postinstall.sh`, `bunkerweb-scheduler.sh`) and `src/linux/*.service`. Not run on a Linux host in this verification: the commands come from the docs and the package scripts.
+Verified at v1.6.20. Source: `docs/integrations.md` (Linux), `docs/quickstart-guide.md`, `docs/upgrading.md`, `misc/installer/05-globals.sh`, and `src/linux/scripts/` (`postinstall.sh`, `bunkerweb-scheduler.sh`) and `src/linux/*.service`. Not run on a Linux host in this verification: the commands come from the docs and the package scripts.
 
 On Linux nothing runs in a container. Three systemd services share one host:
 
@@ -8,7 +8,7 @@ On Linux nothing runs in a container. Three systemd services share one host:
 - `bunkerweb-scheduler`: holds the settings, generates the configuration and reloads `bunkerweb`.
 - `bunkerweb-ui`: the web UI and its setup wizard. Optional.
 
-Supported systems at 1.6.15: Debian 12 and 13, Ubuntu 22.04, 24.04 and 26.04, Fedora 43 and 44, and RHEL, CentOS, Rocky and AlmaLinux 8, 9 and 10, on amd64 and arm64. The packages need NGINX 1.30.5: the official nginx.org build on Debian, Ubuntu and the RHEL family, and Fedora's own 1.30.5 package on Fedora.
+Supported systems at 1.6.20: Debian 12 and 13, Ubuntu 22.04, 24.04 and 26.04, Fedora 44 and 45, and RHEL, CentOS, Rocky and AlmaLinux 8, 9 and 10, on amd64 and arm64. The packages need NGINX 1.30.9 on Debian, Ubuntu and the RHEL family (the official nginx.org build). On Fedora they need NGINX 1.30.8 from Fedora's own repositories, because Fedora does not ship 1.30.9 yet.
 
 ## Prerequisites
 
@@ -21,16 +21,16 @@ Supported systems at 1.6.15: Debian 12 and 13, Ubuntu 22.04, 24.04 and 26.04, Fe
 The easy-install script handles the NGINX pin, the repositories and the services. Download the release's script and its checksum, verify, then run it:
 
 ```bash
-curl -fsSL -O https://github.com/bunkerity/bunkerweb/releases/download/v1.6.15/install-bunkerweb.sh
-curl -fsSL -O https://github.com/bunkerity/bunkerweb/releases/download/v1.6.15/install-bunkerweb.sh.sha256
+curl -fsSL -O https://github.com/bunkerity/bunkerweb/releases/download/v1.6.20/install-bunkerweb.sh
+curl -fsSL -O https://github.com/bunkerity/bunkerweb/releases/download/v1.6.20/install-bunkerweb.sh.sha256
 sha256sum -c install-bunkerweb.sh.sha256
 chmod +x install-bunkerweb.sh
-sudo ./install-bunkerweb.sh --version 1.6.15
+sudo ./install-bunkerweb.sh --version 1.6.20
 ```
 
 Do not run the script if `sha256sum -c` fails. Run without flags for the interactive menu; `--yes` accepts the defaults (full stack, wizard enabled), `--no-wizard` skips the setup wizard, `--worker` installs only the BunkerWeb instance, `--manager` the scheduler and UI, and `--dry-run` prints the plan. The script refuses to be piped: always run the downloaded file.
 
-The package-manager route (add the nginx.org repository, pin `nginx` to 1.30.5, install `bunkerweb=1.6.15` with `apt`, or `bunkerweb-1.6.15` with `dnf`, then hold both packages) is in [docs/integrations.md at v1.6.15](https://github.com/bunkerity/bunkerweb/blob/v1.6.15/docs/integrations.md#linux). Follow it there instead of copying commands from memory.
+The package-manager route (add the nginx.org repository, pin `nginx` to 1.30.9 (Fedora: 1.30.8 from its own repositories), install `bunkerweb=1.6.20` with `apt`, or `bunkerweb-1.6.20` with `dnf`, then hold both packages) is in [docs/integrations.md at v1.6.20](https://github.com/bunkerity/bunkerweb/blob/v1.6.20/docs/integrations.md#linux). Follow it there instead of copying commands from memory.
 
 ## Where settings go
 
@@ -71,14 +71,14 @@ Log files are in `/var/log/bunkerweb/`. A fresh install without the wizard may s
 
 ## Upgrade
 
-Full procedure: [docs/upgrading.md at v1.6.15](https://github.com/bunkerity/bunkerweb/blob/v1.6.15/docs/upgrading.md). The easy route reuses the install script, which backs up the database first, stops the three services, swaps the package and leaves `variables.env` untouched:
+Full procedure: [docs/upgrading.md at v1.6.20](https://github.com/bunkerity/bunkerweb/blob/v1.6.20/docs/upgrading.md). The easy route reuses the install script. It backs up the database first and stops before replacing any package if that backup fails, stops the running BunkerWeb services (`bunkerweb`, `bunkerweb-ui`, `bunkerweb-scheduler`, and `bunkerweb-api` when it runs), installs the new package together with the NGINX version it needs, restarts what was running, and leaves your configuration files in place (the scheduler migrates the database schema when it starts):
 
 ```bash
-sudo ./install-bunkerweb.sh --version 1.6.15 --dry-run
-sudo ./install-bunkerweb.sh --version 1.6.15 --yes
+sudo ./install-bunkerweb.sh --version 1.6.20 --dry-run
+sudo ./install-bunkerweb.sh --version 1.6.20 --yes
 ```
 
-Run `--dry-run` first. Add `--backup-dir <path>` to choose where the backup goes. The installed version is in `/usr/share/bunkerweb/VERSION`. There is no downgrade migration: roll back by restoring the backup and reinstalling the old package.
+Run `--dry-run` first. Add `--backup-dir <path>` to choose where the backup goes. The installed version is in `/usr/share/bunkerweb/VERSION`. There is no downgrade migration, and the script refuses a target older than the installed version before it touches anything: roll back by restoring the backup and reinstalling the old package.
 
 Manual backup before any manual upgrade:
 

@@ -21,7 +21,7 @@ SecRule REQUEST_FILENAME "@rx ^/api/(?:tags|correspondents|document_types|storag
 SecRule REQUEST_METHOD "@rx ^(?:POST|PUT|PATCH)$" "t:none,nolog"
 ```
 
-The target is the literal name `json.match`: a regex target (`ARGS:/re/`) loads without error and does nothing at 1.6.15. The exclusion removes only rule `932280` and only for that field on those four routes. The same field on `mail_rules`, and the field `json.name` on the tag route, still got `403`; a SQL injection or a shell command in `json.match` got `403` (`942100`, `942190`, `942270`; `930120`, `932160`); a `GET` with the regex in the query string got `403`.
+The target is the literal name `json.match`: a regex target (`ARGS:/re/`) loads without error and does nothing (seen on 1.6.15; the v1.6.20 engine still compares the target with the variable's literal name, `src/deps/src/modsecurity/src/rule_with_operator.cc`). The exclusion removes only rule `932280` and only for that field on those four routes. The same field on `mail_rules`, and the field `json.name` on the tag route, still got `403`; a SQL injection or a shell command in `json.match` got `403` (`942100`, `942190`, `942270`; `930120`, `932160`); a `GET` with the regex in the query string got `403`.
 
 ## Verified live
 

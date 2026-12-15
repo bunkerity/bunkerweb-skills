@@ -1,6 +1,6 @@
 # BunkerWeb on Docker with autoconf
 
-Verified at v1.6.15. Source: `docs/integrations.md` (Docker autoconf), `src/autoconf/controllers/DockerController.py`, and a live run of the two compose files below on 2026-10-05.
+Verified at v1.6.20 against the source (`docs/integrations.md` (Docker autoconf), `src/autoconf/controllers/DockerController.py`, `src/autoconf/Config.py`). The two compose files below were run live on 1.6.15 on 2026-10-05 and not run again on 1.6.20: the observed results further down are from that run.
 
 Autoconf is the [Docker integration](docker.md) with one extra container. `bw-autoconf` watches Docker events and turns the labels on your containers into services, so adding or changing a site needs no edit of the BunkerWeb stack and no restart of BunkerWeb. Read [docker.md](docker.md) first for the instance API, `API_WHITELIST_IP` and `API_TOKEN`; they work the same here.
 
@@ -23,7 +23,7 @@ x-bw-env: &bw-env
 
 services:
   bunkerweb:
-    image: bunkerity/bunkerweb:1.6.15
+    image: bunkerity/bunkerweb:1.6.20
     ports:
       - "80:8080/tcp"
       - "443:8443/tcp"
@@ -38,7 +38,7 @@ services:
       - bw-services
 
   bw-scheduler:
-    image: bunkerity/bunkerweb-scheduler:1.6.15
+    image: bunkerity/bunkerweb-scheduler:1.6.20
     environment:
       <<: *bw-env
       BUNKERWEB_INSTANCES: "" # instances are discovered by autoconf
@@ -54,7 +54,7 @@ services:
       - bw-db
 
   bw-autoconf:
-    image: bunkerity/bunkerweb-autoconf:1.6.15
+    image: bunkerity/bunkerweb-autoconf:1.6.20
     depends_on:
       - bunkerweb
       - bw-docker
@@ -165,7 +165,7 @@ Services created from labels are owned by autoconf: the web UI shows them but do
 
 ## Upgrade
 
-Full procedure: [docs/upgrading.md at v1.6.15](https://github.com/bunkerity/bunkerweb/blob/v1.6.15/docs/upgrading.md). Back up with `bwcli` inside the scheduler (the backup directory must already exist), change the tag on `bunkerweb`, `bw-scheduler`, `bw-autoconf` (and `bw-ui` if present) together, then `docker compose -f bunkerweb-stack.yml pull && docker compose -f bunkerweb-stack.yml up -d`. The commands are in [docker.md](docker.md#upgrade); add `-f bunkerweb-stack.yml`.
+Full procedure: [docs/upgrading.md at v1.6.20](https://github.com/bunkerity/bunkerweb/blob/v1.6.20/docs/upgrading.md). Back up with `bwcli` inside the scheduler (the backup directory must already exist), change the tag on `bunkerweb`, `bw-scheduler`, `bw-autoconf` (and `bw-ui` if present) together, then `docker compose -f bunkerweb-stack.yml pull && docker compose -f bunkerweb-stack.yml up -d`. The commands are in [docker.md](docker.md#upgrade); add `-f bunkerweb-stack.yml`.
 
 ## Verify
 
@@ -182,5 +182,5 @@ curl -sS -o /dev/null -w '%{http_code}\n' -H 'Host: app.example.com' -A 'sqlmap/
 - **`MULTISITE` not `yes`, or `BUNKERWEB_INSTANCES` filled in.** The scheduler must run multisite and leave the instance list empty; autoconf supplies it.
 - **App not on `bw-services`.** The service answers `502` and `bunkerweb` logs `<name> could not be resolved (2: Server failure)` for the upstream host. Reproduced on 1.6.15.
 - **Different `DATABASE_URI` on the scheduler and autoconf.** The docs say autoconf's value must match the scheduler's; with two databases the scheduler never sees the services.
-- **A mistyped label is dropped with a warning.** Autoconf logs `Variable <NAME>: <value> is not a valid autoconf setting (missing), ignoring it` (seen for a deliberately misspelled `USE_REVERSE_PROXY` label) and carries on, so the service comes up without the setting. Grep the autoconf log after every label edit.
+- **A mistyped label is dropped with a warning.** Autoconf logs `Variable <NAME> is not a valid autoconf setting (missing), ignoring it` and carries on (the 1.6.15 run, with a deliberately misspelled `USE_REVERSE_PROXY` label, also printed `: <value>` after the name; 1.6.20 no longer prints the value), so the service comes up without the setting. Grep the autoconf log after every label edit.
 - **Autoconf only reads.** It never edits containers. The socket proxy in the stack grants `CONTAINERS: "1"` and nothing else.

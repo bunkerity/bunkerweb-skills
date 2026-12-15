@@ -1,6 +1,6 @@
 # Mapping: nginx to BunkerWeb
 
-Verified at BunkerWeb v1.6.15. Setting names come from `src/common/core/<plugin>/plugin.json`. In multisite mode (`MULTISITE=yes`, needed for autoconf) write per-service settings as `<server_name>_<SETTING>`; with autoconf labels use `bunkerweb.<SETTING>` on the application container.
+Verified at BunkerWeb v1.6.20. Setting names come from `src/common/core/<plugin>/plugin.json`. In multisite mode (`MULTISITE=yes`, needed for autoconf) write per-service settings as `<server_name>_<SETTING>`; with autoconf labels use `bunkerweb.<SETTING>` on the application container.
 
 Rows that say "verified live" were run against nginx 1.30.5 and BunkerWeb 1.6.15, see [verified-live.md](verified-live.md). The others come from the setting definitions.
 

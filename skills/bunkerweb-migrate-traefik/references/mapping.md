@@ -1,6 +1,6 @@
 # Mapping: Traefik to BunkerWeb
 
-Verified at BunkerWeb v1.6.15 for every BunkerWeb name. Traefik label and middleware names are Traefik's: check them against the user's Traefik version (v2 and v3 differ, for example `ipwhitelist` and `ipallowlist`). Rows marked **run** were converted and probed against Traefik v3.7.13 ([verified-live.md](verified-live.md)); rows marked **not run** come from the setting definitions only.
+Verified at BunkerWeb v1.6.20 for every BunkerWeb name. Traefik label and middleware names are Traefik's: check them against the user's Traefik version (v2 and v3 differ, for example `ipwhitelist` and `ipallowlist`). Rows marked **run** were converted and probed against Traefik v3.7.13 ([verified-live.md](verified-live.md)); rows marked **not run** come from the setting definitions only.
 
 ## Label to label
 
@@ -48,9 +48,9 @@ Name every container; a label set alone does nothing. Build it from [autoconf.md
 
 | Container      | Image                                  | Must have                                                                                                                |
 | -------------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `bunkerweb`    | `bunkerity/bunkerweb:1.6.15`           | label `bunkerweb.INSTANCE=yes`, env `AUTOCONF_MODE=yes`, `API_WHITELIST_IP`, `API_TOKEN`, ports `80:8080`, `443:8443`    |
-| `bw-scheduler` | `bunkerity/bunkerweb-scheduler:1.6.15` | env `AUTOCONF_MODE=yes`, `MULTISITE=yes`, empty `SERVER_NAME` and `BUNKERWEB_INSTANCES`, `DATABASE_URI`, `SECURITY_MODE` |
-| `bw-autoconf`  | `bunkerity/bunkerweb-autoconf:1.6.15`  | env `AUTOCONF_MODE=yes`, the same `DATABASE_URI`, `DOCKER_HOST` pointing at a socket proxy                               |
+| `bunkerweb`    | `bunkerity/bunkerweb:1.6.20`           | label `bunkerweb.INSTANCE=yes`, env `AUTOCONF_MODE=yes`, `API_WHITELIST_IP`, `API_TOKEN`, ports `80:8080`, `443:8443`    |
+| `bw-scheduler` | `bunkerity/bunkerweb-scheduler:1.6.20` | env `AUTOCONF_MODE=yes`, `MULTISITE=yes`, empty `SERVER_NAME` and `BUNKERWEB_INSTANCES`, `DATABASE_URI`, `SECURITY_MODE` |
+| `bw-autoconf`  | `bunkerity/bunkerweb-autoconf:1.6.20`  | env `AUTOCONF_MODE=yes`, the same `DATABASE_URI`, `DOCKER_HOST` pointing at a socket proxy                               |
 | socket proxy   | `tecnativa/docker-socket-proxy:v0.5.0` | the Docker socket mounted read-only, `CONTAINERS=1`; the docs use the `nightly` tag, pin the one you vet                 |
 | database       | `mariadb:11`                           | a database and user matching `DATABASE_URI`; keep it off the network BunkerWeb itself uses                               |
 
