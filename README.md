@@ -72,6 +72,7 @@ Setting `BUNKERWEB_MCP_READ_ONLY=false` lets the agent change your BunkerWeb: cr
 | [`bunkerweb-troubleshooting`](skills/bunkerweb-troubleshooting/) | Diagnosing blocks, bans, upstream errors, certificate failures, ignored settings or failed reloads. |
 | [`bunkerweb-modsecurity-crs-tuning`](skills/bunkerweb-modsecurity-crs-tuning/) | Tuning ModSecurity and OWASP CRS, writing scoped exclusions or checking custom-config loading. |
 | [`bunkerweb-plugin-development`](skills/bunkerweb-plugin-development/) | Writing, extending, debugging or testing a BunkerWeb external plugin: `plugin.json`, Lua hooks, scheduler jobs, a UI page, `confs/` snippets, templates and the Docker test stack. |
+| [`bunkerweb-template`](skills/bunkerweb-template/) | Creating, reviewing or updating a BunkerWeb template (`template.json` and its configs) for the community hub or your own instance. |
 | [`bunkerweb-migrate`](skills/bunkerweb-migrate/) | Migrating an unsupported source or a mixed estate, and routing supported sources to their dedicated skills. |
 | [`bunkerweb-migrate-nginx`](skills/bunkerweb-migrate-nginx/) | Converting hand-written nginx server and location blocks to BunkerWeb settings. |
 | [`bunkerweb-migrate-nginx-proxy-manager`](skills/bunkerweb-migrate-nginx-proxy-manager/) | Moving NPM proxy hosts, access lists, custom locations and certificates. |

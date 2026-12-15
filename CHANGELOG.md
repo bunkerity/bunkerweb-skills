@@ -16,6 +16,8 @@ All notable updates to the skill collection live here. Keep the newest entries a
 
 - [@TheophileDiot] Extend the scan-hygiene check to runnable files under `skills/*/assets/`, add pinned Luacheck and StyLua hooks for Lua examples, and widen the Compose exclusion of `check-yaml` to nested asset folders.
 
+- [@TheophileDiot] Add the `bunkerweb-template` skill: write, review and update a BunkerWeb template for the community templates hub or for your own instance, with the config types that load, the rule id block, the 1.6.20 import traps and a live check on a clean pinned image.
+
 - [@TheophileDiot] Start the `bunkerweb-mcp` 0.8.0 MCP server from the Claude Code plugin with `uvx`, read-only by default (`BUNKERWEB_MCP_READ_ONLY=false` turns on the write tools), with the bundled skills and the remote search service left off, and bump the plugin to 0.2.0.
 
 - [@TheophileDiot] Make every `SKILL.md` frontmatter strict YAML so the `skills` CLI no longer skips three skills (reword the `: ` in the `bunkerweb`, ingress-nginx and ModSecurity migration descriptions), and make `scripts/validate.py` reject an unquoted frontmatter value holding `: ` or ` #`.
