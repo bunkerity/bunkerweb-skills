@@ -4,6 +4,8 @@ All notable updates to the skill collection live here. Keep the newest entries a
 
 ## Unreleased
 
+- [@TheophileDiot] Move the skill text, image pins and `BUNKERWEB_REF` from BunkerWeb 1.6.15 to 1.6.20 with Helm chart `1.6.0`: renumber the ModSecurity rule IDs BunkerWeb owns (`9800000`, `9800010`, `9800200` to `9800204`, `9802100` to `9802399`, `9803100` to `9803104`), choose the allowlist entry and the JSON parser rule for an extra JSON type separately now that CRS 4.30.0 allows `application/*+json` and the two AWS JSON types, update the Linux support list and the installer's backup and upgrade behaviour, the chart's `skipForeignClasses` default and UI admin bootstrap, the per-service scope of `CLIENT_BODY_TIMEOUT`, `CLIENT_HEADER_TIMEOUT` and `DNSBL_LIST`, and the `1d` and `1m` time defaults. Dated live-run records keep their release.
+
 - [@TheophileDiot] Extend the scan-hygiene check to runnable files under `skills/*/assets/`, add pinned Luacheck and StyLua hooks for Lua examples, and widen the Compose exclusion of `check-yaml` to nested asset folders.
 
 - [@TheophileDiot] Start the `bunkerweb-mcp` 0.8.0 MCP server from the Claude Code plugin with `uvx`, read-only by default (`BUNKERWEB_MCP_READ_ONLY=false` turns on the write tools), with the bundled skills and the remote search service left off, and bump the plugin to 0.2.0.

@@ -1,6 +1,6 @@
 # ModSecurity custom configs: reference
 
-Verified at BunkerWeb v1.6.15. Paths below are relative to the BunkerWeb source tree, with no line numbers because those drift between releases.
+Verified at BunkerWeb v1.6.20. Paths below are relative to the BunkerWeb source tree, with no line numbers because those drift between releases.
 
 ## Where files go
 
@@ -35,19 +35,19 @@ Name charset through the UI is `^[\w_-]{1,255}$`, so no dots.
 
 `USE_MODSECURITY_GLOBAL_CRS=no`, the default. Everything renders per service into `server-http/modsecurity-rules.conf.modsec`.
 
-| #   | Contents                                                                  |
-| --- | ------------------------------------------------------------------------- |
-| 1   | BunkerWeb engine, body limit and audit directives, rules 200000 to 200006 |
-| 2   | `crs-setup-v3.conf` or `crs-setup-v4.conf`                                |
-| 3   | `crs-plugins-before`, global then per-service                             |
-| 4   | Downloaded CRS plugins, `*-config.conf` then `*-before.conf`              |
-| 5   | `modsec-crs`, global then per-service                                     |
-| 6   | Rule 900200 from `ALLOWED_METHODS`, whitelist rule 1000                   |
-| 7   | **OWASP CRS rules**                                                       |
-| 8   | `crs-plugins-after`, global then per-service                              |
-| 9   | Downloaded CRS plugins, `*-after.conf`                                    |
-| 10  | `modsec`, global then per-service                                         |
-| 11  | `SecRuleUpdateActionById` for 949110, 959100 and 911100                   |
+| #   | Contents                                                                    |
+| --- | --------------------------------------------------------------------------- |
+| 1   | BunkerWeb engine, body limit and audit directives, rules 9800010 to 9800204 |
+| 2   | `crs-setup-v3.conf` or `crs-setup-v4.conf`                                  |
+| 3   | `crs-plugins-before`, global then per-service                               |
+| 4   | Downloaded CRS plugins, `*-config.conf` then `*-before.conf`                |
+| 5   | `modsec-crs`, global then per-service                                       |
+| 6   | Rule 900200 from `ALLOWED_METHODS`, whitelist rule 9800000                  |
+| 7   | **OWASP CRS rules**                                                         |
+| 8   | `crs-plugins-after`, global then per-service                                |
+| 9   | Downloaded CRS plugins, `*-after.conf`                                      |
+| 10  | `modsec`, global then per-service                                           |
+| 11  | `SecRuleUpdateActionById` for 949110, 959100 and 911100                     |
 
 Step 11 lands after your `modsec` file, which is why those three rules resist edits made there.
 
@@ -68,23 +68,23 @@ Steps 3 and 8 also require `USE_MODSECURITY_CRS_PLUGINS=yes` **and** a CRS versi
 
 ## Settings
 
-| Setting                                     | Default                               | Context    | Effect                                                                               |
-| ------------------------------------------- | ------------------------------------- | ---------- | ------------------------------------------------------------------------------------ |
-| `USE_MODSECURITY`                           | `yes`                                 | multisite  | `modsecurity on\|off`                                                                |
-| `USE_MODSECURITY_CRS`                       | `yes`                                 | multisite  | Gates CRS setup, rules, plugins, `modsec-crs`, and the 949110/959100/911100 rewrites |
-| `USE_MODSECURITY_CRS_PLUGINS`               | `yes`                                 | multisite  | Gates both `crs-plugins-*` types and the download job                                |
-| `MODSECURITY_CRS_VERSION`                   | `4`                                   | multisite  | `3`, `4` or `nightly`. `nightly` resolves to 4                                       |
-| `MODSECURITY_CRS_PLUGINS`                   | empty                                 | multisite  | Space separated `name`, `name/tag` or URL                                            |
-| `USE_MODSECURITY_GLOBAL_CRS`                | `no`                                  | **global** | See above                                                                            |
-| `MODSECURITY_SEC_RULE_ENGINE`               | `On`                                  | multisite  | Honoured only when `SECURITY_MODE=block`                                             |
-| `MODSECURITY_SEC_AUDIT_ENGINE`              | `RelevantOnly`                        | multisite  | `SecAuditEngine`                                                                     |
-| `MODSECURITY_SEC_AUDIT_LOG_PARTS`           | `BCFH`                                | multisite  | Wrapped as `A...Z`; your own `A` and `Z` get stripped                                |
-| `MODSECURITY_SEC_AUDIT_LOG_TYPE`            | `Serial`                              | multisite  | `Serial` or `Concurrent`; `Concurrent` also uses the storage directory setting       |
-| `MODSECURITY_SEC_AUDIT_LOG_STORAGE_DIR`     | empty                                 | multisite  | `SecAuditLogStorageDir`, rendered only for `Concurrent`                              |
-| `MODSECURITY_SEC_AUDIT_LOG`                 | `/var/log/bunkerweb/modsec_audit.log` | multisite  | `SecAuditLog`; must sit under `/var/log/bunkerweb/`                                  |
-| `MODSECURITY_SEC_REQUEST_BODY_LIMIT`        | empty                                 | multisite  | Falls back to `MAX_CLIENT_SIZE` when empty                                           |
-| `MODSECURITY_REQ_BODY_NO_FILES_LIMIT`       | `131072`                              | multisite  | `SecRequestBodyNoFilesLimit`                                                         |
-| `MODSECURITY_SEC_REQUEST_BODY_LIMIT_ACTION` | `Reject`                              | multisite  | Also switches which of 200002 and 200005 get emitted                                 |
+| Setting                                     | Default                               | Context    | Effect                                                                                                                              |
+| ------------------------------------------- | ------------------------------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `USE_MODSECURITY`                           | `yes`                                 | multisite  | `modsecurity on\|off`                                                                                                               |
+| `USE_MODSECURITY_CRS`                       | `yes`                                 | multisite  | Gates CRS setup, rules, plugins, `modsec-crs`, and the 949110/959100/911100 rewrites                                                |
+| `USE_MODSECURITY_CRS_PLUGINS`               | `yes`                                 | multisite  | Gates both `crs-plugins-*` types and the download job                                                                               |
+| `MODSECURITY_CRS_VERSION`                   | `4`                                   | multisite  | `3`, `4` or `nightly`. `nightly` resolves to 4                                                                                      |
+| `MODSECURITY_CRS_PLUGINS`                   | empty                                 | multisite  | Space separated `name`, `name/tag` or URL                                                                                           |
+| `USE_MODSECURITY_GLOBAL_CRS`                | `no`                                  | **global** | See above                                                                                                                           |
+| `MODSECURITY_SEC_RULE_ENGINE`               | `On`                                  | multisite  | Honoured only when `SECURITY_MODE=block`                                                                                            |
+| `MODSECURITY_SEC_AUDIT_ENGINE`              | `RelevantOnly`                        | multisite  | `SecAuditEngine`                                                                                                                    |
+| `MODSECURITY_SEC_AUDIT_LOG_PARTS`           | `BCFH`                                | multisite  | Wrapped as `A...Z`; your own `A` and `Z` get stripped                                                                               |
+| `MODSECURITY_SEC_AUDIT_LOG_TYPE`            | `Serial`                              | multisite  | `Serial` or `Concurrent`; `Concurrent` also uses the storage directory setting                                                      |
+| `MODSECURITY_SEC_AUDIT_LOG_STORAGE_DIR`     | empty                                 | multisite  | `SecAuditLogStorageDir`, rendered only for `Concurrent`                                                                             |
+| `MODSECURITY_SEC_AUDIT_LOG`                 | `/var/log/bunkerweb/modsec_audit.log` | multisite  | `SecAuditLog`; must sit under `/var/log/bunkerweb/`                                                                                 |
+| `MODSECURITY_SEC_REQUEST_BODY_LIMIT`        | empty                                 | multisite  | Falls back to `MAX_CLIENT_SIZE` when empty                                                                                          |
+| `MODSECURITY_REQ_BODY_NO_FILES_LIMIT`       | `131072`                              | multisite  | `SecRequestBodyNoFilesLimit`                                                                                                        |
+| `MODSECURITY_SEC_REQUEST_BODY_LIMIT_ACTION` | `Reject`                              | multisite  | `Reject`: 9800200 denies a parse failure. `ProcessPartial`: 9800200 only logs a truncation (`pass`), 9800203 denies a parse failure |
 
 ## What BunkerWeb sets and what it leaves alone
 

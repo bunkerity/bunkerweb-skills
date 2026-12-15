@@ -3,3 +3,4 @@ REQUEST_FILENAME  # ModSecurity variable
 REQUEST_METHOD  # ModSecurity variable
 CUSTOM_CONF  # prefix of the CUSTOM_CONF_<TYPE>_<NAME> env var and Docker label (src/common/gen/save_config.py)
 CONFIG_TYPE  # Swarm label bunkerweb.CONFIG_TYPE and ConfigMap annotation bunkerweb.io/CONFIG_TYPE (src/autoconf/controllers)
+BW_WHITELIST_END  # SecMarker emitted by BunkerWeb that rule 9800000 jumps to (src/common/core/modsecurity/confs/server-http/modsecurity-rules.conf.modsec)

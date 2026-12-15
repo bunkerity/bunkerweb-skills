@@ -1,6 +1,6 @@
 # Mapping: Nginx Proxy Manager to BunkerWeb
 
-BunkerWeb names are verified at v1.6.15. Every row marked "Live" was run side by side against Nginx Proxy Manager (NPM) 2.16.0: see [verified-live.md](verified-live.md). NPM field names come from its own API schema (`/api/schema`) and its generated files. In multisite mode write per-service settings as `<server_name>_<SETTING>`; with autoconf they are `bunkerweb.<SETTING>` labels on the application container. Raw nginx text from the Advanced tab goes through [`bunkerweb-migrate-nginx`](https://github.com/bunkerity/bunkerweb-skills/tree/main/skills/bunkerweb-migrate-nginx).
+BunkerWeb names are verified at v1.6.20. Every row marked "Live" was run side by side against Nginx Proxy Manager (NPM) 2.16.0 and BunkerWeb 1.6.15: see [verified-live.md](verified-live.md). NPM field names come from its own API schema (`/api/schema`) and its generated files. In multisite mode write per-service settings as `<server_name>_<SETTING>`; with autoconf they are `bunkerweb.<SETTING>` labels on the application container. Raw nginx text from the Advanced tab goes through [`bunkerweb-migrate-nginx`](https://github.com/bunkerity/bunkerweb-skills/tree/main/skills/bunkerweb-migrate-nginx).
 
 ## Mapping
 

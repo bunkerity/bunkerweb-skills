@@ -5,7 +5,7 @@ description: Use when installing, deploying, configuring or upgrading BunkerWeb,
 
 # BunkerWeb: deploy, configure, protect a service
 
-Written for BunkerWeb 1.6.x, verified at v1.6.15. Re-check image tags, settings and file locations on any other release.
+Written for BunkerWeb 1.6.x, verified at v1.6.20. Re-check image tags, settings and file locations on any other release.
 
 ## Boundaries
 
@@ -37,21 +37,21 @@ cat /etc/bunkerweb/variables.env
 
 Then apply the version rule:
 
-- **Below 1.6 (1.5.x, 1.4.x).** Say that this guidance targets 1.6.x and that 1.5 differs, so you cannot vouch for 1.5 settings. Link the [1.5 docs](https://docs.bunkerweb.io/1.5/) and the [1.5 to 1.6 upgrade notes](https://docs.bunkerweb.io/1.6.15/upgrading/#upgrade-from-15x), recommend upgrading, and stop. Give no configuration for the old version, and offer none as verified for it, not even a setting name. Say that 1.5 differs only through the documented list below: never add a general claim such as "setting names differ" or "the file layout differs". The upgrade notes document these differences and no others to name: settings moved from the `bunkerweb` container to the scheduler (the `bunkerweb` container keeps only the API settings), the scheduler finds instances through `BUNKERWEB_INSTANCES` instead of the Docker socket proxy, and templates and autoconf namespaces are new. 1.5 already had a scheduler container, so never say 1.6 introduced it.
-- **1.6.x.** Continue. The references pin 1.6.15; on another 1.6.x release use that release's tag and re-check any setting you are unsure of in its `src/common/settings.json` and `plugin.json` files.
+- **Below 1.6 (1.5.x, 1.4.x).** Say that this guidance targets 1.6.x and that 1.5 differs, so you cannot vouch for 1.5 settings. Link the [1.5 docs](https://docs.bunkerweb.io/1.5/) and the [1.5 to 1.6 upgrade notes](https://docs.bunkerweb.io/1.6.20/upgrading/#upgrade-from-15x), recommend upgrading, and stop. Give no configuration for the old version, and offer none as verified for it, not even a setting name. Say that 1.5 differs only through the documented list below: never add a general claim such as "setting names differ" or "the file layout differs". The upgrade notes document these differences and no others to name: settings moved from the `bunkerweb` container to the scheduler (the `bunkerweb` container keeps only the API settings), the scheduler finds instances through `BUNKERWEB_INSTANCES` instead of the Docker socket proxy, and templates and autoconf namespaces are new. 1.5 already had a scheduler container, so never say 1.6 introduced it.
+- **1.6.x.** Continue. The references pin 1.6.20; on another 1.6.x release use that release's tag and re-check any setting you are unsure of in its `src/common/settings.json` and `plugin.json` files.
 - **Above 1.6.x (a 1.7 release candidate or later).** Say that this guidance targets 1.6.x and 1.7 may differ. Point to the [documentation versions](https://docs.bunkerweb.io/) (pick the 1.7 or `testing` docs) and to the release notes and `CHANGELOG.md` at [github.com/bunkerity/bunkerweb/releases](https://github.com/bunkerity/bunkerweb/releases) before the user applies anything. If you still give configuration, put the label `1.6 guidance, check against <their version>` on the line directly above every config block and every command block, and also as the first line inside it (a `#` comment), and label each other statement about settings, accepted values, defaults or expected status codes the same way, including one-line advice such as keeping every image on one tag and the closing troubleshooting hint. Never write their version as an image tag or a verified value inside a block. Never present any of it as correct for their version, and claim nothing about what changed.
 
 ## Step 2: route
 
-Read the reference for the integration, then follow it. Each one has a minimal working config with every image pinned to `1.6.15`, where per-service settings go, how a change is applied, how to upgrade, and the traps found while verifying.
+Read the reference for the integration, then follow it. Each one has a minimal working config with every image pinned to `1.6.20`, where per-service settings go, how a change is applied, how to upgrade, and the traps found while verifying.
 
 - Docker (`bunkerweb` and `bunkerweb-scheduler` containers, settings in the environment): [references/docker.md](references/docker.md)
 - Docker autoconf (settings as container labels, needs a real database): [references/autoconf.md](references/autoconf.md)
-- Kubernetes (Helm chart `1.1.0`, Ingress annotations): [references/kubernetes.md](references/kubernetes.md)
+- Kubernetes (Helm chart `1.6.0`, Ingress annotations): [references/kubernetes.md](references/kubernetes.md)
 - Linux packages (systemd, `/etc/bunkerweb/variables.env`): [references/linux.md](references/linux.md)
 - All-in-one image (one container): [references/all-in-one.md](references/all-in-one.md)
 
-Pinned for this guidance: every `bunkerity/bunkerweb*` image `1.6.15`, Helm chart `bunkerweb/bunkerweb` version `1.1.0`. Never the `latest` tag, never an untagged image, and the same tag on every BunkerWeb component. Never pipe a download into a shell.
+Pinned for this guidance: every `bunkerity/bunkerweb*` image `1.6.20`, Helm chart `bunkerweb/bunkerweb` version `1.6.0`. Never the `latest` tag, never an untagged image, and the same tag on every BunkerWeb component. Never pipe a download into a shell.
 
 ## The settings model
 
@@ -69,7 +69,7 @@ Pinned for this guidance: every `bunkerity/bunkerweb*` image `1.6.15`, Helm char
 
 ## Rollout
 
-Start every new service in `SECURITY_MODE=detect`. In `detect` the Lua checks and ModSecurity (detection-only) log what they would block instead of blocking. The nginx-level limits ignore the mode and still answer: `MAX_CLIENT_SIZE` with `413`, `USE_LIMIT_CONN` with `429`. Read the logs while real traffic runs, fix false positives (see the boundary table), then switch to `SECURITY_MODE=block`, the default. `SECURITY_MODE` is a multisite setting, so one service can be in `block` while the rest stay in `detect`. Verified in `src/common/settings.json` and `docs/features.md` at v1.6.15.
+Start every new service in `SECURITY_MODE=detect`. In `detect` the Lua checks and ModSecurity (detection-only) log what they would block instead of blocking. The nginx-level limits ignore the mode and still answer: `MAX_CLIENT_SIZE` with `413`, `USE_LIMIT_CONN` with `429`. Read the logs while real traffic runs, fix false positives (see the boundary table), then switch to `SECURITY_MODE=block`, the default. `SECURITY_MODE` is a multisite setting, so one service can be in `block` while the rest stay in `detect`. Verified in `src/common/settings.json` and `docs/features.md` at v1.6.20.
 
 ## Verify
 

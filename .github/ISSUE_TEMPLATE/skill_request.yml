@@ -30,7 +30,7 @@ body:
     attributes:
       label: BunkerWeb version
       description: The release you are running. The skills are verified against the release in `BUNKERWEB_REF`.
-      placeholder: e.g. 1.6.15
+      placeholder: e.g. 1.6.20
     validations:
       required: true
   - type: textarea
