@@ -1,0 +1,136 @@
+skills/bunkerweb/references/apps/nextcloud.md
+  s_8aaa03360d4524::t_8db5ba1dbc0432 3,18,25
+skills/bunkerweb/references/apps/pi-hole.md
+  s_33964233c7452d::t_41f467a8acbcd9 3,11,15,26-36,40,42-49,51
+skills/bunkerweb/references/apps/forgejo.md
+  s_ce43f82f14ef7e::t_eb376fa5d77c6e 3,6-9,27-29
+  s_33964233c7452d::t_d4cde390e9e55d 52-56,58-62
+  s_5173077513f9a9::t_217dff4336e39c 57
+  s_5173077513f9a9::t_ae3dd6f53ecb29 34,37,39-42
+  s_5173077513f9a9::t_e4280f8d3ba3ce 46,50
+  s_5173077513f9a9::t_7174b5c4bba2b9 13,64
+  s_c80c4ca0e3a335::t_6ae4e840b61972 32-33
+skills/bunkerweb/references/apps/keycloak.md
+  s_41171d2d113b8b::t_8c6e523d0959de 3,7-9,19
+  s_41171d2d113b8b::t_98a351d977c47a 14
+skills/bunkerweb/references/apps/vaultwarden.md
+  s_33964233c7452d::t_6a2681bde6e3e9 3,10,18,40,42-51,53
+  s_33964233c7452d::t_c90567607587fa 36
+skills/bunkerweb/references/apps/paperless-ngx.md
+  s_33964233c7452d::t_9e176fc8f28cbe 3,24,28-38
+skills/bunkerweb/references/apps/synapse.md
+  s_21f95fcda7d776::t_38f81593ddbccc 3,8,10,26-30,35,39,44-45,57
+README.md
+  s_c80c4ca0e3a335::t_975f153fd617b6 87
+CHANGELOG.md
+  s_c80c4ca0e3a335::t_f9f492ca03a0eb 7
+  s_c80c4ca0e3a335::t_b4fe882d6bd77d 8
+skills/bunkerweb/references/apps/wordpress.md
+  s_91087a27f36cbc::t_3ca34f5d36498a 3,8,10,16,29,38,40
+skills/bunkerweb/references/apps/xen-orchestra.md
+  s_33964233c7452d::t_bb8082beafa97f 17
+  s_33964233c7452d::t_a4bba8fb17fb72 3,9,31,40
+skills/bunkerweb/references/apps/grafana.md
+  s_41171d2d113b8b::t_077e402d547d49 3,8,10-11,14-15,20,22-31,33
+skills/bunkerweb/references/apps/jellyfin.md
+  s_8aaa03360d4524::t_61123b8525d737 3,24,31
+skills/bunkerweb/references/apps/authentik.md
+  s_41171d2d113b8b::t_bce767da798980 3,10-11,22,36
+skills/bunkerweb/references/apps/drupal.md
+  s_91087a27f36cbc::t_047d29d6a0d295 29
+  s_91087a27f36cbc::t_46c8f511a1495f 27-28
+  s_91087a27f36cbc::t_17061e30f035e2 18-25
+  s_91087a27f36cbc::t_ff1659eec2c8d2 3,7-10,16
+skills/bunkerweb/references/apps/seafile.md
+  s_8aaa03360d4524::t_93c7f988b5ce1f 3,20,26
+skills/bunkerweb/references/apps/netbird.md
+  s_41171d2d113b8b::t_89bc8bbc131d84 3,6
+  s_41171d2d113b8b::t_890565c2ce9d8c 5,10,12,22,24-32,34
+skills/bunkerweb/references/apps/tomcat.md
+  s_91087a27f36cbc::t_405a95fb192a08 3,24
+skills/bunkerweb/references/apps/tuwunel.md
+  s_21f95fcda7d776::t_9817f725010c18 3,5,8,11,27-31,34,38-53
+  s_21f95fcda7d776::t_ed667ec6e8a826 7
+skills/bunkerweb/references/apps/immich.md
+  s_8aaa03360d4524::t_b63cffb6ab2f83 3,6,15
+skills/bunkerweb/references/apps/uptime-kuma.md
+  s_21f95fcda7d776::t_c7d06d36980f3a 3,16
+skills/bunkerweb/references/apps/home-assistant.md
+  s_21f95fcda7d776::t_8d7b29f2bac032 29-36,38-41,45
+  s_21f95fcda7d776::t_1b80d7e43a9a3b 5,10,21,23,27,37
+  s_21f95fcda7d776::t_92da7503ce4802 28
+skills/bunkerweb/references/apps/directus.md
+  s_91087a27f36cbc::t_a118598871ba24 3,8-9,12,16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "18234792201765cd27af3664643d7fdfa87ab12b",
+  "prompts": {},
+  "sessions": {
+    "s_21f95fcda7d776": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "b7f29d95-0eac-4cc5-ad63-3b34428daf2c",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_33964233c7452d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "430d0826-28bb-4b5f-8a0b-492d98438ce2",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_41171d2d113b8b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2a9f3c3e-26d9-4d49-8c15-8ed3a9fb8f66",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_5173077513f9a9": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6470d608-06fe-4ddb-9c42-a327e25e3fcc",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_8aaa03360d4524": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "9e19272f-6df0-4d32-9228-72cbd29633a0",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_91087a27f36cbc": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "285f1519-eb35-47ed-b222-b764443dad06",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_c80c4ca0e3a335": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "93dc375d-d17a-4c88-b7ef-5ed35cfa3d6e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    },
+    "s_ce43f82f14ef7e": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "138a59da-9929-4d6f-b3c0-4f3872cb5f08",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "TheophileDiot <tdiot@bunkerity.com>"
+    }
+  }
+}
