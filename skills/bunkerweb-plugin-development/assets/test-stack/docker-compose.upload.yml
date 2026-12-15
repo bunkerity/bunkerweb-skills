@@ -1,0 +1,4 @@
+services:
+  scheduler:
+    volumes: !override
+      - scheduler-data:/data

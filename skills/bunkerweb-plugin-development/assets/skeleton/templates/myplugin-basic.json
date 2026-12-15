@@ -1,0 +1,13 @@
+{
+  "name": "Permit classifier outages",
+  "settings": {
+    "MYPLUGIN_FAIL_MODE": "open"
+  },
+  "steps": [
+    {
+      "title": "Permit classifier outages",
+      "subtitle": "Review the service setting.",
+      "settings": ["MYPLUGIN_FAIL_MODE"]
+    }
+  ]
+}

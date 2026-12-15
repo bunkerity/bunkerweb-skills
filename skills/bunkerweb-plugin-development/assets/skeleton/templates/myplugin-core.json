@@ -1,0 +1,13 @@
+{
+  "name": "Enable client caching",
+  "settings": {
+    "USE_CLIENT_CACHE": "yes"
+  },
+  "steps": [
+    {
+      "title": "Enable client caching",
+      "subtitle": "Review the service setting.",
+      "settings": ["USE_CLIENT_CACHE"]
+    }
+  ]
+}
