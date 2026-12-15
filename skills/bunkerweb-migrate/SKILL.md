@@ -71,6 +71,8 @@ Where the file goes: Docker, a `<SITE>_CUSTOM_CONF_<TYPE>_<NAME>` environment va
 
 No `references/mapping.md` exists here, so the mapping is yours to build. For each inventory row, search `src/common/core/*/plugin.json` and `src/common/settings.json` at the release in use for the setting that does the same job. Read its `context` (global or multisite), its default and its `regex`. A row that matches no setting, and no custom config type above, goes back to the user as "not carried over" with the reason. Do not invent a setting name.
 
+Upstream retry and failover (Envoy `retry_policy`, `proxy_next_upstream`) is such a row. At v1.6.20 the reverse proxy plugin has no retry or next-upstream setting: only `GRPC_NEXT_UPSTREAM`, `GRPC_NEXT_UPSTREAM_TRIES` and `GRPC_NEXT_UPSTREAM_TIMEOUT` exist, and they apply to gRPC only. State it as a fact, not as "none that I know of", list the retry policy as not carried over for that reason, and do not offer a workaround unless the user asks for one.
+
 ## Hand-off
 
 - After cutover, for day-to-day settings, plugins and the web UI, use [`bunkerweb`](https://github.com/bunkerity/bunkerweb-skills/tree/main/skills/bunkerweb).

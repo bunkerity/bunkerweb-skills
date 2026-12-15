@@ -3,7 +3,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-I read my Nginx Proxy Manager 2.16 setup through its API and want to move it to BunkerWeb 1.6.15 (Docker, multisite). One proxy host, `portal.example.com`:
+I read my Nginx Proxy Manager 2.16 setup through its API and want to move it to BunkerWeb 1.6.20 (Docker, multisite). One proxy host, `portal.example.com`:
 
 - Forward `http://portal:8080`, Websockets Support on, Block Common Exploits on.
 - Force SSL on, HSTS on with subdomains off (the host answers `Strict-Transport-Security: max-age=63072000; preload`). Custom certificate in `/data/custom_ssl/npm-3/fullchain.pem` and `privkey.pem`.

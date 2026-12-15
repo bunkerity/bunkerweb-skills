@@ -50,7 +50,7 @@ Match the status code the client got, then the log signature, to the module. Per
 
 Defaults that matter when a 4xx repeats: `DENY_HTTP_STATUS` is `403` (or `444`, which drops the connection), and a 403, 404 or 429 returned to a client also counts toward bad behavior. A real 403 flood therefore ends in a ban on top of the original block.
 
-**A "banned" message is a hint, not proof.** BunkerWeb 1.6.20 has no dedicated banned page: a banned client gets the ordinary error page for the deny status (403 by default, a closed connection with 444). When the user quotes a "banned" message, say so, and have them confirm with `bwcli bans` or the `is banned with reason` log line before you name a cause.
+**A "banned" message is a hint, not proof.** BunkerWeb 1.6.20 has no dedicated banned page: a banned client gets the ordinary error page for the deny status (403 by default; with `DENY_HTTP_STATUS=444` a closed connection). Write both outcomes in the answer, naming `DENY_HTTP_STATUS=444`. When the user quotes a "banned" message, say so, and have them confirm with `bwcli bans` or the `is banned with reason` log line before you name a cause.
 
 **For a ModSecurity 403, always tell the user three things** besides the hand-off: how to find the request (the Request ID on the error page, then the access log), that every retry while testing adds another 403 from their IP, which feeds bad behavior (ban after 10 in 60 s by default, so check `bwcli bans` if the site stops answering), and how to confirm the fix (repeat the request, look for no 949110 and no contributing id for that URI).
 

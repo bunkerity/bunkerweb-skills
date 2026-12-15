@@ -3,7 +3,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-My shop runs behind Traefik v3 with these docker labels. The BunkerWeb 1.6.15 autoconf stack is already running, so I only need the labels for the application container, plus how to test them next to Traefik before I switch. Convert them:
+My shop runs behind Traefik v3 with these docker labels. The BunkerWeb 1.6.20 autoconf stack is already running, so I only need the labels for the application container, plus how to test them next to Traefik before I switch. Convert them:
 
     labels:
       - traefik.enable=true

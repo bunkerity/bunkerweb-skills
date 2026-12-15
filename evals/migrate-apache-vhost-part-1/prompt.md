@@ -3,7 +3,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Convert this Apache httpd vhost to BunkerWeb 1.6.15 (Docker, multisite) for app.example.com:
+Convert this Apache httpd vhost to BunkerWeb 1.6.20 (Docker, multisite) for app.example.com:
 
     <VirtualHost *:443>
         ServerName app.example.com

@@ -3,7 +3,7 @@ max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
 
-Convert this Caddy 2.11 Caddyfile to BunkerWeb 1.6.15 (Docker, multisite) for app.example.com. Caddy gets its certificate by itself today, sits behind a load balancer on a private range, and I want to run both side by side before I switch:
+Convert this Caddy 2.11 Caddyfile to BunkerWeb 1.6.20 (Docker, multisite) for app.example.com. Caddy gets its certificate by itself today, sits behind a load balancer on a private range, and I want to run both side by side before I switch:
 
     {
         servers {
