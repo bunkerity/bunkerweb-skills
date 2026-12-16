@@ -13,20 +13,20 @@ Block mode refuses four ordinary Matrix requests, the same four as on Synapse. S
 ```conf
 # modsec-crs: 920440 reads the ".com" ending a user id or room alias as a file extension.
 SecRule REQUEST_FILENAME "@rx ^/_matrix/client/(?:r0|v3)/(?:profile/[^/]+|rooms/[^/]+/typing/[^/]+|directory/room/[^/]+)$" \
-    "id:10000201,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveById=920440"
+    "id:10201,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveById=920440"
 SecRule REQUEST_METHOD "@rx ^(?:GET|PUT|DELETE)$" "t:none,nolog"
 # modsec-crs: 920420 rejects the content type of a media upload.
 SecRule REQUEST_FILENAME "@rx ^/_matrix/media/(?:r0|v3)/upload(?:/[^/]+/[^/]+)?$" \
-    "id:10000200,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveById=920420"
+    "id:10200,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveById=920420"
 SecRule REQUEST_METHOD "@rx ^(?:POST|PUT)$" "t:none,nolog"
 # modsec: 942100 on chat text that quotes SQL.
 SecRule REQUEST_FILENAME "@rx ^/_matrix/client/(?:r0|v3)/rooms/[^/]+/send/[^/]+/[^/]+$" \
-    "id:10000202,phase:1,pass,nolog,t:none,t:normalizePath,chain,\
+    "id:10202,phase:1,pass,nolog,t:none,t:normalizePath,chain,\
     ctl:ruleRemoveTargetById=942100;ARGS:json.body,ctl:ruleRemoveTargetById=942100;ARGS:json.formatted_body"
 SecRule REQUEST_METHOD "@streq PUT" "t:none,nolog"
 # modsec: 932260 reads the path of GET /account/whoami as the whoami command.
 SecRule REQUEST_FILENAME "@rx ^/_matrix/client/(?:r0|v3)/account/whoami$" \
-    "id:10000203,phase:1,pass,nolog,t:none,t:normalizePath,chain,\
+    "id:10203,phase:1,pass,nolog,t:none,t:normalizePath,chain,\
     ctl:ruleRemoveTargetById=932260;REQUEST_FILENAME"
 SecRule REQUEST_METHOD "@streq GET" "t:none,nolog"
 ```

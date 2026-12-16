@@ -10,7 +10,7 @@ Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/n
 - **One gap the plugin leaves: `Lock-Token`.** `UNLOCK` under `/remote.php/dav/files/` sends the `Lock-Token` request header, and CRS rule `920450` restricts it. In block mode that request gets `403`. Add a custom config of type `modsec-crs` (environment form `<server_name>_CUSTOM_CONF_MODSEC_CRS_nextcloud_lock_token`). It drops `/lock-token/` from the restricted list for that method and path only:
 
 ```text
-SecRule REQUEST_METHOD "@streq UNLOCK" "id:9005200,phase:1,pass,nolog,chain"
+SecRule REQUEST_METHOD "@streq UNLOCK" "id:5200,phase:1,pass,nolog,chain"
   SecRule REQUEST_FILENAME "@beginsWith /remote.php/dav/files/" \
    "setvar:'tx.restricted_headers_basic=/content-encoding/ /proxy/ /content-range/ /if/ /x-http-method-override/ /x-http-method/ /x-method-override/ /x-middleware-subrequest/ /expect/'"
 ```

@@ -17,7 +17,7 @@ Custom config of type `modsec` (environment form `<server_name>_CUSTOM_CONF_MODS
 
 ```text
 SecRule REQUEST_FILENAME "@rx ^/api/(?:tags|correspondents|document_types|storage_paths)(?:/[0-9]+)?/?$" \
-    "id:10000300,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveTargetById=932280;ARGS:json.match"
+    "id:10300,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveTargetById=932280;ARGS:json.match"
 SecRule REQUEST_METHOD "@rx ^(?:POST|PUT|PATCH)$" "t:none,nolog"
 ```
 

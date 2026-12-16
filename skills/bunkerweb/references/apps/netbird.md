@@ -13,7 +13,7 @@ One ModSecurity hit in detect, legitimate:
 
 ```conf
 SecRule REQUEST_FILENAME "@rx ^/oauth2/(?:auth(?:/local)?|token)$" \
-    "id:10000301,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveTargetById=934110;ARGS:redirect_uri"
+    "id:10301,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveTargetById=934110;ARGS:redirect_uri"
 SecRule REQUEST_METHOD "@rx ^(?:GET|POST)$" "t:none,nolog"
 ```
 

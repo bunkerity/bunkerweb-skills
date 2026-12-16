@@ -20,7 +20,7 @@ What the CRS did score: rule `920420` (content type not allowed) on `POST /api/<
 
 ```text
 SecRule REQUEST_FILENAME "@rx ^/api/[A-Za-z0-9_-]{30,}$" \
-    "id:10000500,phase:1,pass,nolog,t:none,chain,ctl:ruleRemoveById=920420"
+    "id:10500,phase:1,pass,nolog,t:none,chain,ctl:ruleRemoveById=920420"
 SecRule REQUEST_METHOD "@streq POST" "t:none,nolog"
 ```
 

@@ -21,13 +21,13 @@ Limit the exclusion to the item API paths (`/api/ciphers`, plus `/api/folders` a
 
 ```text
 SecRule REQUEST_FILENAME "@rx ^/api/(?:ciphers|folders|sends)(?:/|$)" \
-    "id:10000100,phase:1,pass,nolog,t:none,t:normalizePath,chain,\
+    "id:10100,phase:1,pass,nolog,t:none,t:normalizePath,chain,\
     ctl:ruleRemoveTargetById=930120;ARGS,ctl:ruleRemoveTargetById=932125;ARGS,\
     ctl:ruleRemoveTargetById=932370;ARGS,ctl:ruleRemoveTargetById=932380;ARGS,\
     ctl:ruleRemoveTargetById=941120;ARGS"
 SecRule REQUEST_METHOD "@rx ^(?:POST|PUT)$" "t:none,nolog"
 SecRule REQUEST_FILENAME "@rx ^/api/ciphers/[0-9a-f-]{36}/attachment/[0-9a-f]+$" \
-    "id:10000101,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveTargetById=920120;FILES:data"
+    "id:10101,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveTargetById=920120;FILES:data"
 SecRule REQUEST_METHOD "@streq POST" "t:none,nolog"
 ```
 
