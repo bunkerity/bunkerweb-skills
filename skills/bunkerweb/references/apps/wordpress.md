@@ -16,13 +16,13 @@ Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/w
 On CRS 4.30.0 the classic uploader hits rule 932180 for a file name that has `class` as a word of its own (`class.zip`); `classic.zip` and `classroom.pdf` upload without a hit. CRS 4.29 flagged any name that contained `class`. Custom config type `modsec`, name `wordpress-upload-filename`:
 
 ```text
-SecRule REQUEST_FILENAME "@rx ^/wp-admin/async-upload\.php$" "id:10000010,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveTargetById=932180;FILES:async-upload"
+SecRule REQUEST_FILENAME "@rx ^/wp-admin/async-upload\.php$" "id:10010,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveTargetById=932180;FILES:async-upload"
 SecRule REQUEST_METHOD "@streq POST" "t:none,nolog"
 ```
 
 Tradeoff: that one field no longer meets the word list, so a `.htaccess` file name passes rule 932180 there; WordPress's own type check still applies.
 
-A raw REST upload that sends the file's own type (`Content-Type: image/png`) hits rule 920420. Type `modsec-crs` (a phase 1 rule), name `wordpress-media-content-type`, id `10000020`: the same chain shape with `REQUEST_FILENAME "@rx ^/wp-json/wp/v2/media$"` and `ctl:ruleRemoveTargetById=920420;REQUEST_HEADERS:Content-Type`. Every content type is then accepted on that endpoint and the body is not inspected as a form. Skip it when clients use multipart, as the block editor does.
+A raw REST upload that sends the file's own type (`Content-Type: image/png`) hits rule 920420. Type `modsec-crs` (a phase 1 rule), name `wordpress-media-content-type`, id `10020`: the same chain shape with `REQUEST_FILENAME "@rx ^/wp-json/wp/v2/media$"` and `ctl:ruleRemoveTargetById=920420;REQUEST_HEADERS:Content-Type`. Every content type is then accepted on that endpoint and the body is not inspected as a form. Skip it when clients use multipart, as the block editor does.
 
 ## Verified live
 

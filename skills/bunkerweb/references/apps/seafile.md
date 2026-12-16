@@ -10,9 +10,9 @@ Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/s
 - **CRS exclusions, two, both scoped.** Custom config of type `modsec-crs` (environment form `<server_name>_CUSTOM_CONF_MODSEC_CRS_<name>`):
 
 ```text
-SecRule REQUEST_METHOD "@streq PUT" "id:9005300,phase:1,pass,nolog,chain"
+SecRule REQUEST_METHOD "@streq PUT" "id:5300,phase:1,pass,nolog,chain"
   SecRule REQUEST_FILENAME "@beginsWith /seafdav/" "ctl:ruleRemoveById=920420"
-SecRule REQUEST_METHOD "@streq POST" "id:9005301,phase:1,pass,nolog,chain"
+SecRule REQUEST_METHOD "@streq POST" "id:5301,phase:1,pass,nolog,chain"
   SecRule REQUEST_FILENAME "@beginsWith /seafhttp/upload-aj/" \
    "setvar:'tx.restricted_headers_basic=/content-encoding/ /proxy/ /lock-token/ /if/ /x-http-method-override/ /x-http-method/ /x-method-override/ /x-middleware-subrequest/ /expect/'"
 ```

@@ -10,13 +10,13 @@ Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/j
 
 ```text
 SecRule REQUEST_FILENAME "@streq /web/config.json" \
- "id:9005400,phase:1,pass,nolog,ctl:ruleRemoveTargetById=930130;REQUEST_FILENAME"
+ "id:5400,phase:1,pass,nolog,ctl:ruleRemoveTargetById=930130;REQUEST_FILENAME"
 ```
 
 - **CRS exclusion 2: image uploads.** The profile picture is posted with the image's own `Content-Type`, which rule `920420` rejects. The template does not cover this. In the same config, extend the allowed list for that method and path only:
 
 ```text
-SecRule REQUEST_METHOD "@streq POST" "id:9005401,phase:1,pass,nolog,chain"
+SecRule REQUEST_METHOD "@streq POST" "id:5401,phase:1,pass,nolog,chain"
   SecRule REQUEST_FILENAME "@rx ^/Users/[^/]+/Images/" \
    "setvar:'tx.allowed_request_content_type=|application/x-www-form-urlencoded| |multipart/form-data| |text/xml| |application/xml| |application/soap+xml| |application/json| |image/png| |image/jpeg| |image/gif| |image/webp|'"
 ```

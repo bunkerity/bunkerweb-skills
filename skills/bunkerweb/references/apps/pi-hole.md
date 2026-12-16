@@ -15,7 +15,7 @@ Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/p
 The template removes whole rule tags (`attack-lfi`, `attack-rce`, `attack-xss`) and rule `920420` for all of `/api/` and `/admin/`. With none of that loaded, every flow below ran with two kinds of CRS hit. The first: `PATCH /api/config` carrying a file-path value fires `930120` (OS file access). Four fields did it: `files.log.ftl`, `files.log.dnsmasq`, `files.log.webserver` and `webserver.paths.webroot`. The other `files.*`, `webserver.paths.*` and `webserver.tls.*` values did not (each path leaf was sent alone and the log read). Custom config of type `modsec` (environment form `<server_name>_CUSTOM_CONF_MODSEC_pihole_paths`):
 
 ```text
-SecRule REQUEST_FILENAME "@streq /api/config" "id:10000400,phase:1,pass,nolog,t:none,chain,\
+SecRule REQUEST_FILENAME "@streq /api/config" "id:10400,phase:1,pass,nolog,t:none,chain,\
     ctl:ruleRemoveTargetById=930120;ARGS:json.config.files.log.ftl,\
     ctl:ruleRemoveTargetById=930120;ARGS:json.config.files.log.dnsmasq,\
     ctl:ruleRemoveTargetById=930120;ARGS:json.config.files.log.webserver,\
@@ -29,7 +29,7 @@ The second: CRS 4.30.0 treats `.com` as a restricted file extension, so any URL 
 
 ```text
 SecRule REQUEST_FILENAME "@rx ^/api/(?:domains|groups|lists|clients)/" \
-    "id:10000402,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveById=920440"
+    "id:10402,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveById=920440"
 SecRule REQUEST_METHOD "@rx ^(?:GET|PUT|DELETE)$" "t:none,nolog"
 ```
 

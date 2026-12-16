@@ -12,7 +12,7 @@ No template for this app exists in the [template hub](https://github.com/bunkeri
 
 ```conf
 SecRule REQUEST_FILENAME "@rx ^/api/template$" \
-    "id:10000100,phase:1,pass,nolog,t:none,t:normalizePath,chain,\
+    "id:10100,phase:1,pass,nolog,t:none,t:normalizePath,chain,\
     ctl:ruleRemoveTargetById=934200;ARGS:json.template"
 SecRule REQUEST_METHOD "@streq POST" \
     "t:none,nolog"

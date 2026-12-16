@@ -35,19 +35,19 @@ Name charset through the UI is `^[\w_-]{1,255}$`, so no dots.
 
 `USE_MODSECURITY_GLOBAL_CRS=no`, the default. Everything renders per service into `server-http/modsecurity-rules.conf.modsec`.
 
-| #   | Contents                                                                    |
-| --- | --------------------------------------------------------------------------- |
-| 1   | BunkerWeb engine, body limit and audit directives, rules 9800010 to 9800204 |
-| 2   | `crs-setup-v3.conf` or `crs-setup-v4.conf`                                  |
-| 3   | `crs-plugins-before`, global then per-service                               |
-| 4   | Downloaded CRS plugins, `*-config.conf` then `*-before.conf`                |
-| 5   | `modsec-crs`, global then per-service                                       |
-| 6   | Rule 900200 from `ALLOWED_METHODS`, whitelist rule 9800000                  |
-| 7   | **OWASP CRS rules**                                                         |
-| 8   | `crs-plugins-after`, global then per-service                                |
-| 9   | Downloaded CRS plugins, `*-after.conf`                                      |
-| 10  | `modsec`, global then per-service                                           |
-| 11  | `SecRuleUpdateActionById` for 949110, 959100 and 911100                     |
+| #   | Contents                                                                                                         |
+| --- | ---------------------------------------------------------------------------------------------------------------- |
+| 1   | BunkerWeb engine, body limit and audit directives, rules 9800010 to 9800204 (`200000` to `200006` before 1.6.18) |
+| 2   | `crs-setup-v3.conf` or `crs-setup-v4.conf`                                                                       |
+| 3   | `crs-plugins-before`, global then per-service                                                                    |
+| 4   | Downloaded CRS plugins, `*-config.conf` then `*-before.conf`                                                     |
+| 5   | `modsec-crs`, global then per-service                                                                            |
+| 6   | Rule 900200 from `ALLOWED_METHODS`, whitelist rule 9800000 (`1000` before 1.6.18)                                |
+| 7   | **OWASP CRS rules**                                                                                              |
+| 8   | `crs-plugins-after`, global then per-service                                                                     |
+| 9   | Downloaded CRS plugins, `*-after.conf`                                                                           |
+| 10  | `modsec`, global then per-service                                                                                |
+| 11  | `SecRuleUpdateActionById` for 949110, 959100 and 911100                                                          |
 
 Step 11 lands after your `modsec` file, which is why those three rules resist edits made there.
 
@@ -64,7 +64,7 @@ Steps 3 and 8 also require `USE_MODSECURITY_CRS_PLUGINS=yes` **and** a CRS versi
 - Downloaded CRS plugins are never included, though the job still downloads them.
 - `modsec` keeps its per-service scope.
 - The whitelist rule loses its `USE_WHITELIST` guard and is emitted unconditionally.
-- **Evaluation order inverts.** The nginx connector merges the parent (http) rule set after the child (server) one, so within a phase your server-scope `modsec` rules run _before_ the http-scope CRS rules. Every "modsec is too late for a phase 1 target" statement in SKILL.md applies to the default mode only. Rule 900200 also precedes the `modsec-crs` include here, so `tx.allowed_methods` behaves the opposite way.
+- **Evaluation order inverts.** The nginx connector merges the parent (http) rule set after the child (server) one, so within a phase your server-scope `modsec` rules run _before_ the http-scope CRS rules. Every statement in SKILL.md that the CRS runs before `modsec` inside one phase applies to the default mode only. A service-scoped `modsec` config is then the per-service place for a `ctl:` exclusion, while a `modsec-crs` one is global and needs a Host rule to scope it. Rule 900200 also precedes the `modsec-crs` include here, so `tx.allowed_methods` behaves the opposite way.
 
 ## Settings
 

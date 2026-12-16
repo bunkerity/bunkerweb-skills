@@ -10,7 +10,7 @@ Template: https://github.com/bunkerity/bunkerweb-templates/tree/main/templates/t
 - **Manager API content type.** `PUT /manager/text/deploy` sends the WAR as `application/octet-stream`, and CRS rule 920420 answers `403`. The fix is a `modsec-crs` config named `tomcat-manager-deploy`, scoped to that path and method (rule 920420 runs in phase 1):
 
   ```text
-  SecRule REQUEST_FILENAME "@rx ^/manager/text/deploy$" "id:10000040,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveTargetById=920420;REQUEST_HEADERS:Content-Type"
+  SecRule REQUEST_FILENAME "@rx ^/manager/text/deploy$" "id:10040,phase:1,pass,nolog,t:none,t:normalizePath,chain,ctl:ruleRemoveTargetById=920420;REQUEST_HEADERS:Content-Type"
   SecRule REQUEST_METHOD "@streq PUT" "t:none,nolog"
   ```
 

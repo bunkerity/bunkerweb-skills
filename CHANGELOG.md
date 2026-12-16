@@ -4,6 +4,10 @@ All notable updates to the skill collection live here. Keep the newest entries a
 
 ## Unreleased
 
+## 0.2.0 - 2026-12-16
+
+- [@TheophileDiot] Teach the ModSecurity and CRS tuning skill the rule id ranges (your own rules in 1 to 99,999, BunkerWeb's in 9,800,000 to 9,899,999 from 1.6.18, old and new ids side by side), that a rule without `phase:` runs in phase 1 in libmodsecurity v3, and that `ctl:` exclusions go in `modsec-crs` as `phase:1,pass,t:none,nolog` (`modsec` still reaches phase 2 targets). Move the example ids in the skill and the 14 app notes that declare rules into the local range.
+
 - [@TheophileDiot] Add to the CRS tuning skill the three CRS 4.30.0 false positives seen live on BunkerWeb 1.6.20: `932260` on a `whoami` path segment, `920440` on a path ending in `.com`, and `950140` on pages that show code (its PHP counterpart `953120` was not seen live and is excluded with it), with links to the app notes that scope each exclusion.
 
 - [@TheophileDiot] Move the evals from BunkerWeb 1.6.15 to 1.6.20 (Helm chart `1.6.0`, CRS 4.30.0, rule ID `9800200`): re-derive the `932180` word match, the CRS 3 case for the `vnd.api+json` rule, the `skipForeignClasses` default and the unchanged `changeme` scope, split `troubleshooting-banned` into three parts and `crs-exclusion-not-loaded` and `migrate-caddy-caddyfile-part-1` into two each with every condition kept word for word, and state in the migration, SWAG and troubleshooting skills that BunkerWeb has no upstream retry setting, who issues the certificate and that `DENY_HTTP_STATUS=444` drops the connection.
